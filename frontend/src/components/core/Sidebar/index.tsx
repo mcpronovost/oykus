@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   IconLayoutGrid,
   IconBooks,
@@ -7,23 +6,17 @@ import {
   IconComponents,
   IconSettings,
 } from "@tabler/icons-react";
-import { oykClass } from "@/utils";
 import { useAuth } from "@/services/auth";
 import { useTranslation } from "@/services/translation";
 import {
-  OykDialog,
   OykScrollbar,
   OykSpacer,
-  OykTooltip,
 } from "@/components/ui";
 import OykCoreSidebarNavLink from "./NavLink";
-
-const APP_VERSION = "0.4.0";
 
 export default function OykCoreSidebar() {
   const { isAuth, user } = useAuth();
   const { t } = useTranslation();
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const featuresLocked =
     !user?.currentSpace || user.currentSpace.isActive === false;
 
@@ -73,53 +66,8 @@ export default function OykCoreSidebar() {
               routeName="settings"
               label={t("menu.settings")}
               icon={IconSettings}
+              disabled={featuresLocked}
             />
-            {/*<li className="oyk-core-sidebar-nav-list-item">
-              <OykDialog
-                open={settingsOpen}
-                onOpenChange={setSettingsOpen}
-                placement="right"
-                offset={24}
-                content={
-                  <div className="oyk-core-sidebar-settings">
-                    <label
-                      className="oyk-core-sidebar-settings-field"
-                      htmlFor="oyk-settings-space"
-                    >
-                      <span className="oyk-core-sidebar-settings-label">
-                        {t("Space")}
-                      </span>
-                      <select
-                        id="oyk-settings-space"
-                        className="oyk-core-sidebar-settings-select"
-                        disabled
-                        value="default"
-                      >
-                        <option value="default">{user?.currentSpace?.name}</option>
-                      </select>
-                    </label>
-                    <p className="oyk-core-sidebar-settings-version">
-                      v{APP_VERSION}
-                    </p>
-                  </div>
-                }
-              >
-                <OykTooltip content={t("menu.settings")} disabled={settingsOpen}>
-                  <div
-                    className={oykClass(
-                      "oyk-core-sidebar-nav-link",
-                      settingsOpen && "oyk-active",
-                    )}
-                  >
-                    <div className="oyk-core-sidebar-nav-link-content">
-                      <span className="oyk-core-sidebar-nav-link-icon">
-                        <IconSettings size={24} stroke={1.5} />
-                      </span>
-                    </div>
-                  </div>
-                </OykTooltip>
-              </OykDialog>
-            </li>*/}
           </ul>
         </nav>
       </OykScrollbar>
