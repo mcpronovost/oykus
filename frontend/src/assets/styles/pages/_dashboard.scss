@@ -92,7 +92,7 @@
 
   &-shelf-item {
     display: block;
-    width: 182px;
+    width: 150px;
     position: relative;
 
     &-btn {
@@ -114,18 +114,18 @@
     }
 
     &-cover {
-      border: 1px solid var(--oyk-card-divider);
+      outline: 1px solid var(--oyk-card-divider);
       border-radius: var(--oyk-radius);
       overflow: hidden;
-      width: 182px;
-      height: 258px;
+      width: 100%;
+      aspect-ratio: 400 / 568;
       object-fit: cover;
       object-position: center;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      transition: outline-color 0.2s, transform 0.2s, box-shadow 0.2s;
 
       &-img {
-        width: 180px;
-        height: 256px;
+        width: 100%;
+        aspect-ratio: 400 / 568;
         object-fit: cover;
         object-position: center;
 
@@ -146,7 +146,7 @@
         opacity: 1;
       }
       .oyk-page-dashboard-shelf-item-cover {
-        border-color: var(--oyk-card-fg-faint);
+        outline-color: var(--oyk-card-fg-faint);
         box-shadow: 0 0 1px 1px rgba(0, 0, 0, 0.2);
         transform: translateY(-2px);
         cursor: pointer;
