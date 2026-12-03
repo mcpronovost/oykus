@@ -72,7 +72,7 @@ export default function OykEncyclopedia() {
         onOpenEdit={handleOpenEdit}
       />
       <OykGrid>
-        <OykHeading title={t("Encyclopedia")} suptitle={user.currentSpace.name} />
+        <OykHeading suptitle={user.currentSpace.name} title={t("encyclopedia.title")} subtitle={t("encyclopedia.description")} />
         <OykGrid.Row>
           <OykGrid.Col>
             {topics.length === 0 ? (
