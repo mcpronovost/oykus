@@ -1,7 +1,7 @@
 import type { TypeSpaceLog } from "@/services/api";
 import type { TypeTranslateFn } from "@/services/translation/types";
 import { useQuery } from "@tanstack/react-query";
-import { oykTimeAgo } from "@/utils";
+import { oykClass, oykTimeAgo } from "@/utils";
 import { listSpaceLogs, queryKeys } from "@/services/api";
 import { useTranslation } from "@/services/translation";
 import { OykButton, OykCard, OykHeading } from "@/components/ui";
@@ -38,10 +38,13 @@ export default function OykSpaceActivityCard({ spaceId, timezone }: SpaceActivit
           <ul className="oyk-page-dashboard-activity-list">
             {logs.map((log) => (
               <li key={log.id} className="oyk-page-dashboard-activity-item">
-                <p>{getActivityText(log, t)}</p>
-                <div className="oyk-page-dashboard-activity-meta">
-                  <span>{log.userName ?? t("activity.unknownUser")}</span>
-                  <time dateTime={log.createdAt}>{oykTimeAgo(log.createdAt, lang, timezone)}</time>
+                <div className={oykClass("oyk-page-dashboard-activity-item-flag", `oyk-flag-${log.action}`)}></div>
+                <div className="oyk-page-dashboard-activity-item-content">
+                  <p className="oyk-page-dashboard-activity-action">{getActivityText(log, t)}</p>
+                  <div className="oyk-page-dashboard-activity-meta">
+                    <span>{log.userName ?? t("activity.unknownUser")}</span>
+                    <time dateTime={log.createdAt}>{oykTimeAgo(log.createdAt, lang, timezone)}</time>
+                  </div>
                 </div>
               </li>
             ))}

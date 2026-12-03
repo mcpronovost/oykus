@@ -77,16 +77,51 @@
       gap: 16px;
     }
 
+    &-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      width: 100%;
+
+      &-flag {
+        background-color: var(--oyk-c-accent);
+        box-shadow: 0 0 4px 1px color-mix(in srgb, var(--oyk-c-accent) 70%, transparent);
+        border-radius: 50%;
+        width: 6px;
+        height: 6px;
+
+        &[class*="oyk-flag-"][class$="created"] {
+          background-color: var(--oyk-c-success);
+          box-shadow: 0 0 4px 1px color-mix(in srgb, var(--oyk-c-success) 70%, transparent);
+        }
+        &[class*="oyk-flag-"][class$="deleted"] {
+          background-color: var(--oyk-c-danger);
+          box-shadow: 0 0 4px 1px color-mix(in srgb, var(--oyk-c-danger) 70%, transparent);
+        }
+      }
+
+      &-content {
+        width: 100%;
+      }
+    }
+
     &-meta {
       color: var(--oyk-card-fg-muted);
       font-size: 0.75rem;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
       gap: 4px 16px;
       width: 100%;
       margin: 4px 0 0;
+
+      time {
+        text-align: right;
+        flex: 0 0 auto;
+      }
     }
   }
 
