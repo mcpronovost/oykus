@@ -34,13 +34,24 @@ export const ROUTES: TypeRoute[] = [
     auth: true,
   },
   {
-    name: "profile",
-    component: React.lazy(() => import("../../../pages/Profile/index")),
+    name: "users",
+    component: React.lazy(() => import("../../../pages/Dashboard/index")),
     paths: {
-      fr: "profil",
-      en: "profile",
+      fr: "u",
+      en: "u",
     },
     auth: true,
+    children: [
+      {
+        name: "users-profile",
+        component: React.lazy(() => import("../../../pages/Users/Profile/index")),
+        paths: {
+          fr: "{id}",
+          en: "{id}",
+        },
+        auth: true,
+      }
+    ]
   },
   {
     name: "settings",

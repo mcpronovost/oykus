@@ -28,6 +28,7 @@ interface OykButtonProps {
   loading?: boolean;
   disabled?: boolean;
   routeName?: string;
+  routeParams?: Record<string, string>;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
@@ -48,6 +49,7 @@ export default function OykButton({
   loading,
   disabled,
   routeName,
+  routeParams,
   onClick,
 }: OykButtonProps) {
   const { n } = useRouter();
@@ -55,7 +57,7 @@ export default function OykButton({
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (disabled) return;
     if (routeName) {
-      n(routeName);
+      n(routeName, routeParams);
       return;
     }
     onClick?.(event);

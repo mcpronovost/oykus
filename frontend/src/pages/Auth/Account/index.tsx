@@ -1,8 +1,8 @@
-import "@/assets/styles/pages/_profile.scss";
+import "@/assets/styles/pages/_account.scss";
 import type { ChangeEvent } from "react";
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { IconCircleDashedX, IconUser, IconPhoto, IconAlertTriangle } from "@tabler/icons-react";
+import { IconEye, IconCircleDashedX, IconUser, IconPhoto, IconAlertTriangle } from "@tabler/icons-react";
 import {
   queryKeys,
   updateProfile,
@@ -23,7 +23,7 @@ import {
   OykGrid,
   OykHeading,
 } from "@/components/ui";
-import OykProfileModalsAccountDelete from "./modals/AccountDelete";
+import OykAccountModalsAccountDelete from "./modals/AccountDelete";
 
 const PROFILE_IMAGES = {
   avatar: {
@@ -45,7 +45,7 @@ const PROFILE_IMAGES = {
 const LANGUAGE_LABELS = { fr: "French", en: "English" };
 const PROFILE_TIMEZONES = ["UTC", "America/Toronto", "Europe/Paris"];
 
-export default function OykProfile() {
+export default function OykAccount() {
   const { user } = useAuth();
 
   return user ? <ProfileForm key={user.id} user={user} /> : null;
@@ -168,14 +168,14 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
   };
 
   return (
-    <div className="oyk-page-profile">
-      <OykProfileModalsAccountDelete
+    <div className="oyk-page-account">
+      <OykAccountModalsAccountDelete
         name={user.name}
         open={isDeleteOpen}
         setOpen={setIsDeleteOpen}
       />
       <OykGrid>
-        <OykHeading title={t("Profile")} suptitle={user.name} />
+        <OykHeading title={t("Account")} suptitle={user.name} actions={<OykButton label={t("View Profile")} start={IconEye} color="accent" routeName="users-profile" routeParams={{ id: user.id }} />} />
       </OykGrid>
       <OykForm loading={isBusy} onSubmit={handleSubmit}>
         <OykGrid>
@@ -200,7 +200,7 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
                   avatarClickLabel={t("Remove Avatar")}
                   avatarOnClick={() => removeImage("avatar")}
                 />
-                <p className="oyk-page-profile-bannerpreview-name">{details.name ?? user.name}</p>
+                <p className="oyk-page-account-bannerpreview-name">{details.name ?? user.name}</p>
               </OykCard>
             </OykGrid.Col>
             {(["avatar", "cover"] as const).map((field) => {
@@ -211,7 +211,7 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
                   <OykCard grow nop clickable={!isBusy}>
                     <button
                       type="button"
-                      className="oyk-page-profile-bannerpreview-upload"
+                      className="oyk-page-account-bannerpreview-upload"
                       disabled={isBusy}
                       onClick={() => inputRef.current?.click()}
                     >
@@ -285,20 +285,20 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
             <OykCard color="danger">
               <OykHeading
                 tag="h2"
-                title={t("profile.dangerzone.title")}
-                subtitle={t("profile.dangerzone.subtitle")}
+                title={t("account.dangerzone.title")}
+                subtitle={t("account.dangerzone.subtitle")}
                 icon={IconAlertTriangle}
                 variant="card"
               />
               <OykGrid.Row nopb>
                 <OykGrid.Col size={{ xs: 12, md: 18 }}>
-                  <p className="oyk-page-profile-field-title">
-                    {t("profile.dangerzone.deleteuserpermanently")}
+                  <p className="oyk-page-account-field-title">
+                    {t("account.dangerzone.deleteuserpermanently")}
                   </p>
-                  <small className="oyk-page-profile-field-description">
-                    {t("profile.dangerzone.deleteuserpermanentlydescription")}
+                  <small className="oyk-page-account-field-description">
+                    {t("account.dangerzone.deleteuserpermanentlydescription")}
                     <br />
-                    {t("profile.dangerzone.deleteuserpermanentlynote")}
+                    {t("account.dangerzone.deleteuserpermanentlynote")}
                   </small>
                 </OykGrid.Col>
                 <OykGrid.Col
@@ -307,7 +307,7 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
                   justify="end"
                 >
                   <OykButton
-                    label={t("profile.dangerzone.deleteuserpermanently")}
+                    label={t("account.dangerzone.deleteuserpermanently")}
                     color="danger"
                     disabled={isBusy}
                     onClick={() => setIsDeleteOpen(true)}

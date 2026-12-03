@@ -4,7 +4,7 @@ import { useAuth } from "@/services/auth";
 import { useRouter } from "@/services/router";
 import { useTranslation } from "@/services/translation";
 
-export default function OykProfileModalsAccountDelete({
+export default function OykAccountModalsAccountDelete({
   name,
   open,
   setOpen,
@@ -49,18 +49,18 @@ export default function OykProfileModalsAccountDelete({
     <OykModal
       open={open}
       onOpenChange={handleOpenChange}
-      title={t("profile.dangerzone.deleteuserpermanently")}
+      title={t("account.dangerzone.deleteuserpermanently")}
       color="danger"
       closable={!isDeleting}
       closeOnBackdrop={!isDeleting}
       content={
         <OykForm id={formId} loading={isDeleting} onSubmit={handleSubmit}>
-          <p>{t("profile.deleteaccount.consequences")}</p>
-          <p>{t("profile.dangerzone.deleteuserpermanentlynote")}</p>
+          <p>{t("account.deleteaccount.consequences")}</p>
+          <p>{t("account.dangerzone.deleteuserpermanentlynote")}</p>
           <OykForm.Alert error={error} />
           <OykForm.Field
             name="confirmationName"
-            label={t("Type your profile name to confirm")}
+            label={t("Type your account name to confirm")}
             placeholder={name}
             value={confirmationName}
             required

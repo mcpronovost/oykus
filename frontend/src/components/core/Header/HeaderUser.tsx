@@ -18,8 +18,8 @@ export default function OykCoreHeaderUser() {
           <ul className="oyk-core-header-user-menu-list">
             <li className="oyk-core-header-user-menu-item">
               <OykButton
-                routeName="profile"
-                label={t("Profile")}
+                routeName="account"
+                label={t("Account")}
                 variant="plain"
                 justify="start"
                 shrink

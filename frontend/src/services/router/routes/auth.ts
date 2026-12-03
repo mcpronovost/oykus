@@ -17,7 +17,6 @@ export default [
       fr: "connexion",
       en: "login",
     },
-    auth: false,
   },
   {
     name: "logout",
@@ -26,5 +25,14 @@ export default [
       fr: "deconnexion",
       en: "logout",
     },
+  },
+  {
+    name: "account",
+    component: React.lazy(() => import("../../../pages/Auth/Account/index")),
+    paths: {
+      fr: "compte",
+      en: "account",
+    },
+    auth: true,
   },
 ];
