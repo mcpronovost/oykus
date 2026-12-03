@@ -86,20 +86,59 @@ export default function OykTooltip({
       setShown(false);
       return;
     }
-    const frame = requestAnimationFrame(() => {
-      requestAnimationFrame(() => setShown(true));
+
+    let cancelled = false;
+    let innerFrame = 0;
+    const outerFrame = requestAnimationFrame(() => {
+      innerFrame = requestAnimationFrame(() => {
+        if (!cancelled) setShown(true);
+      });
     });
-    return () => cancelAnimationFrame(frame);
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(outerFrame);
+      cancelAnimationFrame(innerFrame);
+    };
   }, [mounted, wantOpen]);
 
   useEffect(() => {
-    if (!wantOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    if (!mounted || wantOpen) return;
+    const timeout = window.setTimeout(() => {
+      setShown(false);
+      setMounted(false);
+    }, 250);
+    return () => window.clearTimeout(timeout);
+  }, [mounted, wantOpen, shown]);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    const dismiss = () => {
+      setOpen(false);
+      setShown(false);
+      setMounted(false);
     };
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismiss();
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (triggerRef.current?.contains(target)) return;
+      if (contentRef.current?.contains(target)) return;
+      dismiss();
+    };
+
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [wantOpen]);
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown, true);
+    };
+  }, [mounted]);
 
   useLayoutEffect(() => {
     if (!mounted) return;
