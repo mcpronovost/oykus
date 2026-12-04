@@ -1,19 +1,27 @@
 import "@/assets/styles/pages/_user-profile.scss";
 import { useQuery } from "@tanstack/react-query";
-import { IconArrowLeft, IconCalendar, IconPencil, IconUserOff } from "@tabler/icons-react";
-import { OykBanner, OykButton, OykCard, OykHeading, OykResult } from "@/components/ui";
+import { IconCalendar, IconPencil, IconUserOff } from "@tabler/icons-react";
+import { oykDateTimeFormatter } from "@/utils";
 import { ApiError, getUserProfile, queryKeys } from "@/services/api";
 import { useAuth } from "@/services/auth";
 import { useRouter } from "@/services/router";
 import { useTranslation } from "@/services/translation";
-import { oykDateTimeFormatter } from "@/utils";
+import { OykBanner, OykButton, OykCard, OykGrid, OykHeading, OykResult } from "@/components/ui";
+import { OykCoreLoading } from "@/components/core";
 
 export default function OykUsersProfile() {
+  const { user, isLoading } = useAuth();
   const { params } = useRouter();
-  const { user, isLoading: isAuthLoading } = useAuth();
   const { lang, t, tNode } = useTranslation();
+
   const userId = params.id?.toLowerCase() ?? "";
-  const { data: profile, error, isPending, isFetching, refetch } = useQuery({
+  const {
+    data: profile,
+    error,
+    isPending,
+    isFetching,
+    refetch,
+  } = useQuery({
     queryKey: queryKeys.user.profile(userId),
     queryFn: ({ signal }) => getUserProfile(userId, signal),
   });
@@ -42,25 +50,15 @@ export default function OykUsersProfile() {
     content = (
       <OykCard nop>
         <div aria-hidden="true">
-          <OykBanner
-            className="oyk-page-user-profile-banner"
-            size={272}
-            coverSrc={profile.cover}
-            coverAlt=""
-            coverSize={216}
-            avatarSrc={profile.avatar}
-            avatarAlt={profile.name}
-            avatarSize={108}
-            avatarTop={158}
-          />
+          <OykBanner coverSrc={profile.cover} coverAlt="" avatarSrc={profile.avatar} avatarAlt={profile.name} />
         </div>
         <div className="oyk-page-user-profile-details">
           <OykHeading
             className="oyk-page-user-profile-heading"
             title={profile.name}
-            actions={user?.id === profile.id && (
-              <OykButton label={t("profile.edit")} start={IconPencil} routeName="account" />
-            )}
+            actions={
+              user?.id === profile.id && <OykButton label={t("profile.edit")} start={IconPencil} routeName="account" />
+            }
           />
           <p className="oyk-page-user-profile-joined">
             <IconCalendar size={17} stroke={1.5} aria-hidden="true" />
@@ -76,13 +74,28 @@ export default function OykUsersProfile() {
   }
 
   return (
-    <main className="oyk-page-user-profile">
-      {!isAuthLoading && !user && (
-        <div className="oyk-page-user-profile-nav">
-          <OykButton label={t("profile.home")} start={IconArrowLeft} routeName="home" variant="ghost" />
-        </div>
+    <div className="oyk-page-users-profile">
+      {isPending || isLoading ? (
+        <OykCoreLoading />
+      ) : (
+        <OykGrid>
+          <OykGrid.Row>
+            <OykGrid.Col>
+              <OykCard nop>
+                <OykBanner
+                  coverSrc={profile?.cover}
+                  coverAlt=""
+                  avatarSrc={profile?.avatar}
+                  avatarAlt={profile?.name}
+                />
+                <header className="oyk-page-user-profile-header">
+                  <h1 className="oyk-page-user-profile-header-name">{profile?.name}</h1>
+                </header>
+              </OykCard>
+            </OykGrid.Col>
+          </OykGrid.Row>
+        </OykGrid>
       )}
-      {content}
-    </main>
+    </div>
   );
 }
