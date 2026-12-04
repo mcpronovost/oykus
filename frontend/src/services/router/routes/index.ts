@@ -40,7 +40,6 @@ export const ROUTES: TypeRoute[] = [
       fr: "u",
       en: "u",
     },
-    auth: true,
     children: [
       {
         name: "users-profile",
