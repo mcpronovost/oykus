@@ -1,7 +1,8 @@
-import { object, string } from "../../shared/validate.js";
+import { object, string, uuid } from "../../shared/validate.js";
+import { isSlug } from "../../shared/slugs.js";
 
 export const setCurrentSpaceInput = object({
-  spaceId: string({ required: true, min: 1, max: 36 }),
+  spaceId: uuid(),
 });
 
 const profileImage = string({ required: false });
@@ -25,6 +26,13 @@ function optionalProfileField(validate) {
 
 export const updateProfileInput = object({
   name: optionalProfileField(profileName),
+  slug: optionalProfileField((input) => {
+    const result = string()(input);
+    if (!result.errors.length && !isSlug(result.value)) {
+      result.errors.push("Invalid slug");
+    }
+    return result;
+  }),
   language: optionalProfileField((input) => {
     const result = profileLanguage(input);
     if (!result.errors.length && !["fr", "en"].includes(result.value)) {

@@ -46,8 +46,8 @@ export class NotFoundError extends OykError {
 }
 
 export class ConflictError extends OykError {
-  constructor(message = "Conflict") {
-    super("conflict", message, 409);
+  constructor(message = "Conflict", fields) {
+    super("conflict", message, 409, fields);
   }
 }
 

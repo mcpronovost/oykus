@@ -1,7 +1,6 @@
 import { clearSessionCookie } from "../../shared/auth/cookies.js";
-import { BadRequestError, NotFoundError } from "../../shared/errors/index.js";
+import { BadRequestError } from "../../shared/errors/index.js";
 import { decodeWebpBase64 } from "../../shared/uploads.js";
-import { isUuid } from "../../shared/validate.js";
 import { deleteAccountInput, setCurrentSpaceInput, updateProfileImagesInput, updateProfileInput } from "./users.inputs.js";
 import * as usersServices from "./users.services.js";
 
@@ -19,12 +18,7 @@ export async function me(req, res) {
 }
 
 export async function getProfile(req, res) {
-  const { id } = req.params;
-  if (!isUuid(id)) {
-    throw new NotFoundError("User not found");
-  }
-
-  const profile = await usersServices.getProfile(id);
+  const profile = await usersServices.getProfile(req.params.slug);
   res.json({ data: profile });
 }
 

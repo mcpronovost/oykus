@@ -1,5 +1,6 @@
 import { prisma } from "../../shared/db/index.js";
 import { ConflictError, UnauthorizedError } from "../../shared/errors/index.js";
+import { getUniqueSlug, writeWithUniqueSlug } from "../../shared/slugs.js";
 import { hashPassword, verifyPassword } from "../../shared/auth/password.js";
 import {
   createSession,
@@ -35,15 +36,17 @@ export async function register({ username, email, password, name }, meta) {
     throw new ConflictError("Username already in use");
   }
 
-  const user = await prisma.user.create({
+  const hashedPassword = await hashPassword(password);
+  const user = await writeWithUniqueSlug(async () => prisma.user.create({
     data: {
       username,
       email,
-      password: await hashPassword(password),
+      password: hashedPassword,
       name,
+      slug: await getUniqueSlug(prisma.user, name, "user"),
     },
     select: USER_OUTPUT_SELECT,
-  });
+  }));
 
   return issueSession(user, meta);
 }

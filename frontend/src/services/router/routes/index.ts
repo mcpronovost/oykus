@@ -45,8 +45,8 @@ export const ROUTES: TypeRoute[] = [
         name: "users-profile",
         component: React.lazy(() => import("../../../pages/Users/Profile/index")),
         paths: {
-          fr: "{id}",
-          en: "{id}",
+          fr: "{slug}",
+          en: "{slug}",
         },
       },
     ],

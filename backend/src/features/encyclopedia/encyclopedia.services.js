@@ -2,6 +2,7 @@ import { prisma } from "../../shared/db/index.js";
 import { assertSpaceAccess } from "../../core/spaces/spaces.access.js";
 import { withSpaceActivity } from "../../core/spaces/spaces.activity.js";
 import { afterCursor, toPage } from "../../shared/pagination.js";
+import { slugify } from "../../shared/slugs.js";
 import {
   ConflictError,
   NotFoundError,
@@ -15,19 +16,6 @@ import {
   toEncyclopediaEntryOutput,
   toEncyclopediaTopicOutput,
 } from "./encyclopedia.outputs.js";
-
-function slugify(value) {
-  const slug = String(value ?? "")
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 200);
-
-  return slug || "entry";
-}
 
 function getEntryActivityDetails(entry) {
   return { title: entry.title, topic: entry.topic.slug };
@@ -236,7 +224,7 @@ export async function createEntry(
       async (tx) => {
         const encyclopediaTopic = await getTopicBySlug(topic, tx);
         await assertCategoryForTopic(tx, categoryId, encyclopediaTopic.id);
-        const uniqueSlug = await ensureUniqueSlug(tx, spaceId, encyclopediaTopic.id, slugify(slug || title));
+        const uniqueSlug = await ensureUniqueSlug(tx, spaceId, encyclopediaTopic.id, slugify(slug || title).slice(0, 200) || "entry");
 
         return tx.encyclopediaEntry.create({
           data: {
@@ -287,7 +275,7 @@ export async function updateEntry(
         await assertCategoryForTopic(tx, categoryId, existing.topicId);
         const nextSlug = slug === undefined
           ? undefined
-          : await ensureUniqueSlug(tx, existing.spaceId, existing.topicId, slugify(slug), entryId);
+          : await ensureUniqueSlug(tx, existing.spaceId, existing.topicId, slugify(slug).slice(0, 200) || "entry", entryId);
 
         return tx.encyclopediaEntry.update({
           where: { id: entryId },

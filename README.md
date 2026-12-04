@@ -153,7 +153,9 @@ There is no root `package.json`. Backend and frontend are separate npm projects.
 
 CSS classes use the `oyk-` prefix when a separator is required. Exported React components use `Oyk` in PascalCase. Filenames do not use the prefix.
 
-Public user profiles are available at `/{lang}/u/{id}` and show the member’s display name, avatar, cover image, and join date. Members can open their public page from **View Profile** in their account settings.
+Public user profiles are available at `/{lang}/u/{slug}` and show the member’s display name, avatar, cover image, and join date. Members can open their public page from **View Profile** in their account settings.
+
+Users and spaces get unique slugs from their names by default, with suffixes such as `my-name-1` and `my-name-2` when needed. Renaming a user or space also updates its automatic slug. Account settings allow members to edit their profile slug when `isSlugAuto` is disabled for their account. The slug migration backfills existing users and spaces. Existing UUID-based profile links continue to work. The authenticated space API uses space UUIDs.
 
 ## Docs
 

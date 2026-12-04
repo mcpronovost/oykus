@@ -1,5 +1,6 @@
 import { ForbiddenError, NotFoundError } from "../../shared/errors/index.js";
 import { prisma } from "../../shared/db/index.js";
+import { getUniqueSlug, writeWithUniqueSlug } from "../../shared/slugs.js";
 import { deleteUploadIfOwned, saveSpaceCover } from "../../shared/uploads.js";
 import { assertSpaceAccess } from "./spaces.access.js";
 import { recordSpaceActivity, withSpaceActivity } from "./spaces.activity.js";
@@ -41,10 +42,11 @@ export async function listSpaces(userId) {
 }
 
 export async function createSpace(userId, { name, description }) {
-  const space = await prisma.$transaction(async (tx) => {
+  const space = await writeWithUniqueSlug(() => prisma.$transaction(async (tx) => {
     const created = await tx.space.create({
       data: {
         name,
+        slug: await getUniqueSlug(tx.space, name, "space"),
         description: description || null,
         ownerId: userId,
       },
@@ -64,7 +66,7 @@ export async function createSpace(userId, { name, description }) {
     });
 
     return created;
-  });
+  }));
 
   return toSpaceOutput(space);
 }
@@ -80,13 +82,24 @@ export async function updateSpace(userId, spaceId, input) {
     data.description = input.description.length > 0 ? input.description : null;
   }
 
-  const space = await withSpaceActivity(spaceId, userId, "space.updated", (tx) =>
-    tx.space.update({
+  const space = await writeWithUniqueSlug(() => withSpaceActivity(spaceId, userId, "space.updated", async (tx) => {
+    const update = { ...data };
+    if (update.name !== undefined) {
+      const current = await tx.space.findUniqueOrThrow({
+        where: { id: spaceId },
+        select: { name: true, isSlugAuto: true },
+      });
+      if (current.isSlugAuto && update.name !== current.name) {
+        update.slug = await getUniqueSlug(tx.space, update.name, "space", spaceId);
+      }
+    }
+
+    return tx.space.update({
       where: { id: spaceId },
-      data,
+      data: update,
       select: SPACE_OUTPUT_SELECT,
-    }),
-  );
+    });
+  }));
 
   return toSpaceOutput(space);
 }

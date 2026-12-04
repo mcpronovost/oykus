@@ -1,6 +1,7 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "./db/client.ts";
 import { hashPassword } from "../src/shared/auth/password.js";
+import { getUniqueSlug, writeWithUniqueSlug } from "../src/shared/slugs.js";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
@@ -17,20 +18,25 @@ const TEST_USER = {
 
 async function seedUsers() {
   const password = await hashPassword(TEST_USER.password);
+  const { username, email, name } = TEST_USER;
 
-  const user = await prisma.user.upsert({
-    where: { username: TEST_USER.username },
-    update: {
-      password,
-      email: TEST_USER.email,
-      name: TEST_USER.name,
-    },
-    create: {
-      password,
-      username: TEST_USER.username,
-      email: TEST_USER.email,
-      name: TEST_USER.name,
-    },
+  const user = await writeWithUniqueSlug(async () => {
+    const current = await prisma.user.findUnique({
+      where: { username },
+      select: { id: true, name: true, isSlugAuto: true },
+    });
+    const data = { password, email, name };
+
+    if (current) {
+      if (current.isSlugAuto && current.name !== name) {
+        data.slug = await getUniqueSlug(prisma.user, name, "user", current.id);
+      }
+      return prisma.user.update({ where: { id: current.id }, data });
+    }
+
+    return prisma.user.create({
+      data: { ...data, username, slug: await getUniqueSlug(prisma.user, name, "user") },
+    });
   });
 
   console.log(`Seeded test user: ${user.username} <${user.email}>`);

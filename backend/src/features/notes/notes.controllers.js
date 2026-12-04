@@ -1,5 +1,6 @@
 import { BadRequestError } from "../../shared/errors/index.js";
 import { parsePage } from "../../shared/pagination.js";
+import { parseSpaceId } from "../../core/spaces/spaces.inputs.js";
 import {
   createNoteCategoryInput,
   createNoteInput,
@@ -34,7 +35,7 @@ function parseCategoryIdParam(value) {
 }
 
 export async function list(req, res) {
-  const spaceId = parseIdParam(req.params.id, "spaceId");
+  const spaceId = parseSpaceId(req.params.id, "spaceId");
   const page = parsePage(req.query, (value) => {
     const date = new Date(value);
     return Number.isFinite(date.getTime()) && date.toISOString() === value ? date : null;

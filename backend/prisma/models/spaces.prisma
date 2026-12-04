@@ -1,10 +1,12 @@
 model Space {
-  id                  String              @id @default(uuid(7)) @db.Uuid
-  name                String
-  description         String?
-  cover               String?
-  isActive            Boolean             @default(true) @map("is_active")
-  limitLogs           Int                 @default(1000) @map("limit_logs")
+  id          String  @id @default(uuid(7)) @db.Uuid
+  name        String
+  slug        String  @unique
+  isSlugAuto  Boolean @default(true) @map("is_slug_auto")
+  description String?
+  cover       String?
+  isActive    Boolean @default(true) @map("is_active")
+  limitLogs   Int     @default(1000) @map("limit_logs")
 
   ownerId             String              @db.Uuid
   owner               User                @relation("SpaceOwner", fields: [ownerId], references: [id])

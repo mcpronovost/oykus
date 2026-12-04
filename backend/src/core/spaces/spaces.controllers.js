@@ -1,10 +1,10 @@
 import { BadRequestError } from "../../shared/errors/index.js";
 import { parseLimit } from "../../shared/pagination.js";
 import { decodeWebpBase64 } from "../../shared/uploads.js";
-import { isUuid } from "../../shared/validate.js";
 import { listSpaceLogs } from "./spaces.activity.js";
 import {
   createSpaceInput,
+  parseSpaceId,
   setSpaceActiveInput,
   updateSpaceCoverInput,
   updateSpaceInput,
@@ -19,13 +19,6 @@ function parseBody(schema, body) {
   return value;
 }
 
-function parseIdParam(value, label = "id") {
-  if (typeof value !== "string" || value.trim().length === 0) {
-    throw new BadRequestError("Validation failed", { [label]: ["Required"] });
-  }
-  return value.trim();
-}
-
 export async function list(req, res) {
   const spaces = await spacesServices.listSpaces(req.userId);
   res.json({ data: spaces });
@@ -38,7 +31,7 @@ export async function create(req, res) {
 }
 
 export async function update(req, res) {
-  const spaceId = parseIdParam(req.params.id);
+  const spaceId = parseSpaceId(req.params.id);
   const input = parseBody(updateSpaceInput, req.body ?? {});
 
   if (input.name === undefined && input.description === undefined) {
@@ -52,7 +45,7 @@ export async function update(req, res) {
 }
 
 export async function setActive(req, res) {
-  const spaceId = parseIdParam(req.params.id);
+  const spaceId = parseSpaceId(req.params.id);
   const input = parseBody(setSpaceActiveInput, req.body ?? {});
   const space = await spacesServices.setSpaceActive(
     req.userId,
@@ -63,7 +56,7 @@ export async function setActive(req, res) {
 }
 
 export async function updateCover(req, res) {
-  const spaceId = parseIdParam(req.params.id);
+  const spaceId = parseSpaceId(req.params.id);
   const input = parseBody(updateSpaceCoverInput, req.body ?? {});
   const decoded = decodeWebpBase64(input.data);
 
@@ -80,22 +73,19 @@ export async function updateCover(req, res) {
 }
 
 export async function remove(req, res) {
-  const spaceId = parseIdParam(req.params.id);
+  const spaceId = parseSpaceId(req.params.id);
   await spacesServices.deleteSpace(req.userId, spaceId);
   res.status(204).send();
 }
 
 export async function stats(req, res) {
-  const spaceId = parseIdParam(req.params.id);
+  const spaceId = parseSpaceId(req.params.id);
   const data = await spacesServices.getSpaceStats(req.userId, spaceId);
   res.json({ data });
 }
 
 export async function logs(req, res) {
-  const spaceId = parseIdParam(req.params.id);
-  if (!isUuid(spaceId)) {
-    throw new BadRequestError("Validation failed", { id: ["Must be a UUID"] });
-  }
+  const spaceId = parseSpaceId(req.params.id);
   const limit = parseLimit(req.query.limit, 10);
   const data = await listSpaceLogs(spaceId, req.userId, limit);
   res.json({ data });

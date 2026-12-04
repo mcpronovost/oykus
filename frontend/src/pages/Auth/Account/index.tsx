@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { IconEye, IconCircleDashedX, IconUser, IconPhoto, IconAlertTriangle } from "@tabler/icons-react";
 import {
+  ApiError,
   queryKeys,
   updateProfile,
   type TypeProfileDetails,
@@ -145,6 +146,8 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
           ? {
               ...current,
               name: updated.name,
+              slug: updated.slug,
+              isSlugAuto: updated.isSlugAuto,
               language: updated.language,
               timezone: updated.timezone,
               avatar: updated.avatar,
@@ -153,16 +156,20 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
             }
           : current,
       );
-      void queryClient.invalidateQueries({ queryKey: queryKeys.user.profile(updated.id) });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.user.profiles });
       setDetails({});
       setImages({});
       setIsSaved(true);
       const savedLanguage = SUPPORTED_LANGS.find((language) => language === updated.language);
       if (details.language !== undefined && savedLanguage && savedLanguage !== lang) {
-        n("profile", {}, savedLanguage);
+        n("account", {}, savedLanguage);
       }
-    } catch {
-      setError(t("Could not update your profile."));
+    } catch (error) {
+      if (error instanceof ApiError && error.fields?.slug) {
+        setError(t(error.status === 409 ? "That slug is already in use." : "Enter a valid slug."));
+      } else {
+        setError(t("Could not update your profile."));
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -176,7 +183,7 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
         setOpen={setIsDeleteOpen}
       />
       <OykGrid>
-        <OykHeading title={t("Account")} suptitle={user.name} actions={<OykButton label={t("View Profile")} start={IconEye} color="accent" routeName="users-profile" routeParams={{ id: user.id }} />} />
+        <OykHeading title={t("Account")} suptitle={user.name} actions={<OykButton label={t("View Profile")} start={IconEye} color="accent" routeName="users-profile" routeParams={{ slug: user.slug }} />} />
       </OykGrid>
       <OykForm loading={isBusy} onSubmit={handleSubmit}>
         <OykGrid>
@@ -245,6 +252,17 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
                   required
                   max={100}
                   disabled={isBusy}
+                />
+              </OykGrid.Col>
+              <OykGrid.Col>
+                <OykForm.Field
+                  name="slug"
+                  label={t("Profile slug")}
+                  value={details.slug ?? user.slug}
+                  onChange={(value) => changeDetail("slug", value)}
+                  helptext={t(user.isSlugAuto ? "Generated from your name." : "Use lowercase letters, numbers, and single hyphens between words.")}
+                  max={120}
+                  disabled={isBusy || user.isSlugAuto}
                 />
               </OykGrid.Col>
               <OykGrid.Col size={{ xs: 24, md: 12 }}>

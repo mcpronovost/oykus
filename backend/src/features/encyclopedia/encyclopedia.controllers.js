@@ -1,5 +1,6 @@
 import { BadRequestError } from "../../shared/errors/index.js";
 import { parsePage } from "../../shared/pagination.js";
+import { parseSpaceId } from "../../core/spaces/spaces.inputs.js";
 import {
   createEncyclopediaEntryInput,
   listEncyclopediaCategoriesInput,
@@ -35,13 +36,13 @@ export async function listCategories(req, res) {
 }
 
 export async function stats(req, res) {
-  const spaceId = parseIdParam(req.params.id, "spaceId");
+  const spaceId = parseSpaceId(req.params.id, "spaceId");
   const data = await encyclopediaServices.getStats(req.userId, spaceId);
   res.json({ data });
 }
 
 export async function list(req, res) {
-  const spaceId = parseIdParam(req.params.id, "spaceId");
+  const spaceId = parseSpaceId(req.params.id, "spaceId");
   const topic = parseIdParam(req.params.topic, "topic");
   const { category, uncategorized } = parseBody(listEncyclopediaEntriesInput, req.query);
   if (uncategorized !== undefined && (uncategorized !== "true" || category !== undefined)) {
@@ -60,14 +61,14 @@ export async function list(req, res) {
 }
 
 export async function categoryCounts(req, res) {
-  const spaceId = parseIdParam(req.params.id, "spaceId");
+  const spaceId = parseSpaceId(req.params.id, "spaceId");
   const topic = parseIdParam(req.params.topic, "topic");
   const counts = await encyclopediaServices.getCategoryCounts(req.userId, { spaceId, topic });
   res.json({ data: counts });
 }
 
 export async function recent(req, res) {
-  const spaceId = parseIdParam(req.params.id, "spaceId");
+  const spaceId = parseSpaceId(req.params.id, "spaceId");
   const entries = await encyclopediaServices.listRecentEntries(
     req.userId,
     spaceId,

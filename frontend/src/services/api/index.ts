@@ -60,12 +60,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 export type TypeUserProfile = {
   id: string;
   name: string;
+  slug: string;
   avatar: string | null;
   cover: string | null;
   createdAt: string;
 };
 
 export type TypePublicUser = TypeUserProfile & {
+  isSlugAuto: boolean;
   language: string;
   timezone: string;
   currentSpace: TypeSpace | null;
@@ -73,12 +75,14 @@ export type TypePublicUser = TypeUserProfile & {
 };
 
 export type TypeProfileImages = Partial<Record<"avatar" | "cover", string>>;
-export type TypeProfileDetails = Partial<Pick<TypePublicUser, "name" | "language" | "timezone">>;
+export type TypeProfileDetails = Partial<Pick<TypePublicUser, "name" | "slug" | "language" | "timezone">>;
 export type TypeProfileUpdate = TypeProfileDetails & TypeProfileImages;
 
 export type TypeSpace = {
   id: string;
   name: string;
+  slug: string;
+  isSlugAuto: boolean;
   description: string | null;
   cover: string | null;
   isActive: boolean;
@@ -219,8 +223,8 @@ async function getMe(): Promise<TypePublicUser> {
   return request<TypePublicUser>("/api/v1/users/me");
 }
 
-async function getUserProfile(userId: string, signal: AbortSignal): Promise<TypeUserProfile> {
-  return request<TypeUserProfile>(`/api/v1/users/${encodeURIComponent(userId)}/profile`, { signal });
+async function getUserProfile(slug: string, signal: AbortSignal): Promise<TypeUserProfile> {
+  return request<TypeUserProfile>(`/api/v1/users/${encodeURIComponent(slug)}/profile`, { signal });
 }
 
 async function deleteAccount(confirmationName: string): Promise<void> {

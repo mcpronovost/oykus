@@ -1,11 +1,13 @@
 model User {
-  id       String  @id @default(uuid(7)) @db.Uuid
-  username String  @unique
-  email    String  @unique
-  password String
-  name     String
-  avatar   String?
-  cover    String?
+  id         String  @id @default(uuid(7)) @db.Uuid
+  username   String  @unique
+  email      String  @unique
+  password   String
+  name       String
+  slug       String  @unique
+  isSlugAuto Boolean @default(true) @map("is_slug_auto")
+  avatar     String?
+  cover      String?
 
   language String @default("fr")
   timezone String @default("UTC")
