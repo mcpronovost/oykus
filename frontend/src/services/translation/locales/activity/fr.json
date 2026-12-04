@@ -18,12 +18,12 @@
   "activity.action.encyclopedia.entry_created": "{kind}, « {title} », ajouté à l’encyclopédie",
   "activity.action.encyclopedia.entry_updated": "{kind}, « {title} », modifié dans l’encyclopédie",
   "activity.action.encyclopedia.entry_deleted": "{kind}, « {title} », supprimé de l’encyclopédie",
-  "activity.encyclopedia.entry": "une fiche",
-  "activity.encyclopedia.characters": "une fiche de personnage",
-  "activity.encyclopedia.factions": "une fiche de faction",
-  "activity.encyclopedia.locations": "une fiche de lieu",
-  "activity.encyclopedia.nature": "une fiche sur la nature",
-  "activity.encyclopedia.items": "une fiche d’objet",
-  "activity.encyclopedia.events": "une fiche d’évènement",
-  "activity.encyclopedia.lore": "une fiche de savoir"
+  "activity.encyclopedia.entry": "Fiche",
+  "activity.encyclopedia.characters": "Fiche de personnage",
+  "activity.encyclopedia.factions": "Fiche de faction",
+  "activity.encyclopedia.locations": "Fiche de lieu",
+  "activity.encyclopedia.nature": "Fiche sur la nature",
+  "activity.encyclopedia.items": "Fiche d’objet",
+  "activity.encyclopedia.events": "Fiche d’évènement",
+  "activity.encyclopedia.lore": "Fiche de savoir"
 }

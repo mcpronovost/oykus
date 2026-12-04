@@ -1,15 +1,11 @@
 .oyk-table {
   width: 100%;
 
-  th, td {
-    vertical-align: middle;
-  }
-
   &-row {
-    border-top: 1px solid var(--oyk-card-divider);
+    border-top: 1px dashed color-mix(in srgb, var(--oyk-card-divider) 50%, transparent);
 
     &-cell {
-      padding: 6px 2px;
+      padding: 8px 2px;
 
       &-content {
         display: flex;

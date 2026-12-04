@@ -22,7 +22,7 @@ export default function OykSettingsMembers() {
         <OykCard>
           <OykHeading title={t("Roles & Permissions")} variant="card" />
           <OykTable size="sm">
-            <OykTable.Head cols={["", t("Owner", t("Administrator"))]}>
+            <OykTable.Head cols={["", t("Owner"), t("Administrator"), t("Moderator"), t("Member"), t("Viewer")]}>
               <td>&nbsp;</td>
               <th>{t("Owner")}</th>
               <th>{t("Administrator")}</th>

@@ -81,18 +81,7 @@
   &-variant {
     &--card {
       gap: 12px;
-      margin: 0 0 16px;
-
-      &::after {
-        content: "";
-        background-color: var(--oyk-card-outlined, var(--oyk-card-divider));
-        border-radius: 0;
-        display: block;
-        flex: 1 1 100%;
-        width: 100%;
-        height: 1px;
-        margin: 0;
-      }
+      margin: 0 0 24px;
 
       .oyk-heading-group {
         &::after {
@@ -101,11 +90,13 @@
         }
 
         &-title {
-          color: var(--oyk-card-color, var(--oyk-card-fg));
+          color: var(--oyk-card-color, var(--oyk-c-accent));
           font-family: var(--oyk-font-heading);
-          font-size: 1.125rem;
+          font-size: 0.875rem;
           font-weight: 500;
           line-height: 1.3;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
           margin: 0;
         }
 
