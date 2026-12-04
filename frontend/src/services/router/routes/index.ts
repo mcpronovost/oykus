@@ -61,6 +61,16 @@ export const ROUTES: TypeRoute[] = [
       en: "settings",
     },
     auth: true,
+    children: [
+      {
+        name: "settings-members",
+        component: React.lazy(() => import("../../../pages/Settings/Members")),
+        paths: {
+          fr: "membres",
+          en: "members",
+        },
+      },
+    ],
   },
   {
     name: "dev",

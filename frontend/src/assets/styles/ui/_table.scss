@@ -1,0 +1,35 @@
+.oyk-table {
+  width: 100%;
+
+  th, td {
+    vertical-align: middle;
+  }
+
+  &-row {
+    border-top: 1px solid var(--oyk-card-divider);
+
+    &-cell {
+      padding: 6px 2px;
+
+      &-content {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  &-size {
+    &--sm {
+      font-size: 0.875rem;
+      line-height: 1.2;
+    }
+
+    .tabler-icon {
+      width: 1.2em;
+      height: 1.2em;
+    }
+  }
+}
