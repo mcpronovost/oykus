@@ -57,15 +57,18 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return payload as T;
 }
 
-export type TypePublicUser = {
+export type TypeUserProfile = {
   id: string;
   name: string;
   avatar: string | null;
   cover: string | null;
+  createdAt: string;
+};
+
+export type TypePublicUser = TypeUserProfile & {
   language: string;
   timezone: string;
   currentSpace: TypeSpace | null;
-  createdAt: string;
   updatedAt: string;
 };
 
@@ -214,6 +217,10 @@ async function logout(): Promise<void> {
 
 async function getMe(): Promise<TypePublicUser> {
   return request<TypePublicUser>("/api/v1/users/me");
+}
+
+async function getUserProfile(userId: string, signal: AbortSignal): Promise<TypeUserProfile> {
+  return request<TypeUserProfile>(`/api/v1/users/${encodeURIComponent(userId)}/profile`, { signal });
 }
 
 async function deleteAccount(confirmationName: string): Promise<void> {
@@ -424,6 +431,7 @@ export {
   getHealth,
   getMe,
   getSpaceStats,
+  getUserProfile,
   listEncyclopediaCategories,
   listEncyclopediaEntries,
   listEncyclopediaTopics,

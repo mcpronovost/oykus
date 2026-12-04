@@ -1,0 +1,9 @@
+{
+  "View Profile": "Voir le profil",
+  "profile.edit": "Modifier le profil",
+  "profile.home": "Retour à Oykus",
+  "profile.loadError": "Impossible de charger ce profil",
+  "profile.loading": "Chargement du profil…",
+  "profile.memberSince": "Membre depuis le {date}",
+  "profile.notFound": "Profil introuvable"
+}

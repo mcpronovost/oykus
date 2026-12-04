@@ -2,6 +2,7 @@ export const queryKeys = {
   user: {
     all: ["user"] as const,
     me: ["user", "me"] as const,
+    profile: (userId: string) => ["user", "profile", userId] as const,
   },
   spaces: {
     all: ["spaces"] as const,

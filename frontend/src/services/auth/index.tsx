@@ -94,6 +94,9 @@ export function AuthProvider({ children }: TypeAuthProviderProps) {
 
   const deleteAccount = async (confirmationName: string) => {
     await apiDeleteAccount(confirmationName);
+    if (user) {
+      queryClient.removeQueries({ queryKey: queryKeys.user.profile(user.id) });
+    }
     await clearSession();
   };
 

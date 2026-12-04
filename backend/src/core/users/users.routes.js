@@ -9,5 +9,6 @@ router.patch("/me", requireAuth, usersControllers.updateProfile);
 router.delete("/me", requireAuth, usersControllers.deleteAccount);
 router.patch("/me/images", requireAuth, usersControllers.updateProfileImages);
 router.patch("/me/current-space", requireAuth, usersControllers.setCurrentSpace);
+router.get("/:id/profile", usersControllers.getProfile);
 
 export default router;

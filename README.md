@@ -153,6 +153,8 @@ There is no root `package.json`. Backend and frontend are separate npm projects.
 
 CSS classes use the `oyk-` prefix when a separator is required. Exported React components use `Oyk` in PascalCase. Filenames do not use the prefix.
 
+Public user profiles are available at `/{lang}/u/{id}` and show the member’s display name, avatar, cover image, and join date. Members can open their public page from **View Profile** in their account settings.
+
 ## Docs
 
 Product decisions and feature notes live in [`.docs/`](./.docs/):

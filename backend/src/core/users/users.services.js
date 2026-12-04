@@ -2,7 +2,7 @@ import { prisma } from "../../shared/db/index.js";
 import { BadRequestError, ConflictError, ForbiddenError, NotFoundError } from "../../shared/errors/index.js";
 import { deleteUploadIfOwned, saveUserProfileImage } from "../../shared/uploads.js";
 import { deleteSpaceRecords } from "../spaces/spaces.services.js";
-import { USER_OUTPUT_SELECT } from "./users.outputs.js";
+import { USER_OUTPUT_SELECT, USER_PROFILE_SELECT } from "./users.outputs.js";
 
 export async function getMe(userId) {
   const user = await prisma.user.findUnique({
@@ -15,6 +15,19 @@ export async function getMe(userId) {
   }
 
   return user;
+}
+
+export async function getProfile(userId) {
+  const profile = await prisma.user.findUnique({
+    where: { id: userId },
+    select: USER_PROFILE_SELECT,
+  });
+
+  if (!profile) {
+    throw new NotFoundError("User not found");
+  }
+
+  return profile;
 }
 
 export async function updateProfile(userId, details, images) {

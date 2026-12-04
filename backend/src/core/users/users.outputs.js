@@ -1,8 +1,13 @@
-export const USER_OUTPUT_SELECT = {
+export const USER_PROFILE_SELECT = {
   id: true,
   name: true,
   avatar: true,
   cover: true,
+  createdAt: true,
+};
+
+export const USER_OUTPUT_SELECT = {
+  ...USER_PROFILE_SELECT,
   language: true,
   timezone: true,
   currentSpace: {
@@ -15,7 +20,6 @@ export const USER_OUTPUT_SELECT = {
       ownerId: true,
     },
   },
-  createdAt: true,
   updatedAt: true,
 };
 

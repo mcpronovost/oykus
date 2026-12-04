@@ -49,9 +49,8 @@ export const ROUTES: TypeRoute[] = [
           fr: "{id}",
           en: "{id}",
         },
-        auth: true,
-      }
-    ]
+      },
+    ],
   },
   {
     name: "settings",
@@ -98,5 +97,5 @@ export const ROUTES: TypeRoute[] = [
         },
       },
     ],
-  }
+  },
 ];

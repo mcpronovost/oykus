@@ -153,6 +153,7 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
             }
           : current,
       );
+      void queryClient.invalidateQueries({ queryKey: queryKeys.user.profile(updated.id) });
       setDetails({});
       setImages({});
       setIsSaved(true);

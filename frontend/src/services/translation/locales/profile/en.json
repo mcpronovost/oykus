@@ -1,0 +1,9 @@
+{
+  "View Profile": "View Profile",
+  "profile.edit": "Edit profile",
+  "profile.home": "Back to Oykus",
+  "profile.loadError": "Could not load this profile",
+  "profile.loading": "Loading profile…",
+  "profile.memberSince": "Member since {date}",
+  "profile.notFound": "Profile not found"
+}
