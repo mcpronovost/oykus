@@ -23,14 +23,22 @@ body {
 
 .oyk-core {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  grid-template-rows: 64px 1fr;
+  grid-template-columns: 0 1fr;
+  grid-template-rows: 0 1fr;
   grid-template-areas:
     "header header"
     "nav main";
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+
+  &:has(> .oyk-core-header) {
+    grid-template-rows: 64px 1fr;
+  }
+
+  &:has(> .oyk-core-sidebar) {
+    grid-template-columns: 64px 1fr;
+  }
 }
 
 .oyk-core-main {
