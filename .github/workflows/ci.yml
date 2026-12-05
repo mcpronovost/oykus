@@ -7,8 +7,8 @@ on:
     branches: [main, develop]
 
 env:
-  NODE_VERSION: '20'
-  POSTGRES_VERSION: '16'
+  NODE_VERSION: '24'
+  POSTGRES_VERSION: '18-alpine'
 
 jobs:
   lint-and-build:
@@ -24,6 +24,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
       
       - name: Install dependencies for backend
         run: |
@@ -64,6 +65,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
       
       - name: Install dependencies
         run: |
@@ -101,6 +103,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: '**/package-lock.json'
       
       - name: Install dependencies
         run: |
