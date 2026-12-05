@@ -1,4 +1,4 @@
-name: Oykus CI + Deploy to VPS
+name: Oykus CI
 
 on:
   push:
