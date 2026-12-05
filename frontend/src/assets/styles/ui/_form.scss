@@ -51,9 +51,9 @@
     &-helptext {
       color: var(--oyk-card-fg-muted);
       font-family: "Barlow", sans-serif;
-      font-size: 0.876rem;
+      font-size: 0.75rem;
       display: block;
-      padding: 4px 0 0;
+      padding: 6px 0 0;
     }
 
     &-select {
@@ -404,6 +404,16 @@
 
       &:focus-within {
         border-color: color-mix(in srgb, var(--oyk-c-accent) 40%, transparent);
+      }
+
+      &.oyk-disabled,
+      &:disabled {
+        background-color: transparent;
+
+        .oyk-form-field-input-content {
+          opacity: 0.45;
+          cursor: not-allowed;
+        }
       }
     }
   }

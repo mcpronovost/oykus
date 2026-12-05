@@ -243,7 +243,7 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
           <OykCard>
             <OykHeading title={t("Your Identity")} variant="card" />
             <OykGrid.Row nopb>
-              <OykGrid.Col>
+              <OykGrid.Col size={{ xs: 24, md: 12 }}>
                 <OykForm.Field
                   name="name"
                   label={t("Name")}
@@ -254,13 +254,13 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
                   disabled={isBusy}
                 />
               </OykGrid.Col>
-              <OykGrid.Col>
+              <OykGrid.Col size={{ xs: 24, md: 12 }}>
                 <OykForm.Field
                   name="slug"
-                  label={t("Profile slug")}
+                  label={t("Slug")}
                   value={details.slug ?? user.slug}
                   onChange={(value) => changeDetail("slug", value)}
-                  helptext={t(user.isSlugAuto ? "Generated from your name." : "Use lowercase letters, numbers, and single hyphens between words.")}
+                  helptext={t(user.isSlugAuto ? "" : "Use lowercase letters, numbers, and single hyphens between words.")}
                   max={120}
                   disabled={isBusy || user.isSlugAuto}
                 />
