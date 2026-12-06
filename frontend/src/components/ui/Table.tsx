@@ -1,53 +1,117 @@
-import { oykClass } from "@/utils";
+import type { CSSProperties, ReactNode } from "react";
 
-type TypeTableProps = {
+type Justify = "start" | "center" | "end";
+
+type TableProps = {
   size?: "sm" | "md" | "lg";
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
-type OykTableHeadProps = {
-  children: React.ReactNode;
+type TableCellProps = {
+  children?: ReactNode;
+  label?: ReactNode;
+  justify?: Justify;
 };
 
-type OykTableBodyProps = {
-  children: React.ReactNode;
+type TableColumn = ReactNode | TableCellProps;
+
+type TableJustifyProps = {
+  justify?: Justify;
+  justifyFirst?: Justify;
 };
 
-type OykTableCellProps = {
-  children: React.ReactNode;
+type TableRowProps = TableJustifyProps & {
+  children?: ReactNode;
+  cols?: readonly TableColumn[];
 };
 
-function OykTableHead({ children }: OykTableHeadProps) {
-  return (
-    <thead className="oyk-table-head"><tr className="oyk-table-head-row">{children}</tr></thead>
+type TableBodyProps = TableJustifyProps & {
+  children: ReactNode;
+};
+
+function isCellProps(column: TableColumn): column is TableCellProps {
+  return typeof column === "object" && column !== null && (
+    "children" in column ||
+    "label" in column ||
+    "justify" in column ||
+    (Object.getPrototypeOf(column) === Object.prototype && Reflect.ownKeys(column).length === 0)
   );
-};
+}
 
-function OykTableBody({ children }: OykTableBodyProps) {
-  return (
-    <tbody className="oyk-table-body">{children}</tbody>
-  );
-};
+function justifyStyle({ justify, justifyFirst }: TableJustifyProps) {
+  if (!justify && !justifyFirst) return undefined;
 
-function OykTableCell({ children }: OykTableCellProps) {
+  return {
+    ...(justify && { "--oyk-table-justify": justify }),
+    ...(justifyFirst && { "--oyk-table-justify-first": justifyFirst }),
+  } as CSSProperties;
+}
+
+function renderCell(
+  { children, label, justify }: TableCellProps,
+  Tag: "td" | "th" = "td",
+  index?: number,
+) {
+  const className = Tag === "th" ? "oyk-table-head-cell" : "oyk-table-row-cell";
+
   return (
-    <td className="oyk-table-row-cell">
-      <div className="oyk-table-row-cell-content">{children}</div>
-    </td>
+    <Tag key={index} className={className} scope={Tag === "th" ? "col" : undefined}>
+      <div
+        className={`${className}-content`}
+        style={justify ? { justifyContent: justify } : undefined}
+      >
+        {children ?? label}
+      </div>
+    </Tag>
   );
-};
+}
+
+function renderColumns(cols: TableRowProps["cols"], tag: "td" | "th") {
+  return cols?.map((column, index) =>
+    renderCell(isCellProps(column) ? column : { label: column }, tag, index),
+  );
+}
+
+function OykTableHead({ children, cols, justify, justifyFirst }: TableRowProps) {
+  return (
+    <thead className="oyk-table-head">
+      <tr className="oyk-table-head-row" style={justifyStyle({ justify, justifyFirst })}>
+        {renderColumns(cols, "th")}
+        {children}
+      </tr>
+    </thead>
+  );
+}
+
+function OykTableBody({ children, justify, justifyFirst }: TableBodyProps) {
+  return (
+    <tbody className="oyk-table-body" style={justifyStyle({ justify, justifyFirst })}>
+      {children}
+    </tbody>
+  );
+}
+
+function OykTableRow({ children, cols, justify, justifyFirst }: TableRowProps) {
+  return (
+    <tr className="oyk-table-row" style={justifyStyle({ justify, justifyFirst })}>
+      {renderColumns(cols, "td")}
+      {children}
+    </tr>
+  );
+}
+
+function OykTableCell(props: TableCellProps) {
+  return renderCell(props);
+}
 
 const OykTable = Object.assign(
-  function OykTable({ size = "md", children }: OykTableProps) {
-    return (
-      <table className={oykClass("oyk-table", `oyk-table-size--${size}`)}>
-        {children}
-      </table>
-    );
+  function OykTable({ size = "md", children }: TableProps) {
+    return <table className={`oyk-table oyk-table-size--${size}`}>{children}</table>;
   },
   {
     Head: OykTableHead,
     Body: OykTableBody,
+    Row: OykTableRow,
     Cell: OykTableCell,
   },
 );

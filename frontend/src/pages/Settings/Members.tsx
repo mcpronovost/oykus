@@ -9,9 +9,14 @@ export default function OykSettingsMembers() {
 
   const space = user?.currentSpace ?? null;
   const spaceId = space?.id ?? null;
-  const isOwner = Boolean(user && space && user.id === space.ownerId);
 
   if (!user || !space || !spaceId) return null;
+
+  const isOwner = user.id === space.ownerId;
+  const grantedPerm = <IconCheck color="var(--oyk-c-accent)" />;
+  const deniedPerm = <IconMinus color="var(--oyk-card-fg-muted)" />;
+
+  const roleColumns = [isOwner ? grantedPerm : deniedPerm, deniedPerm, deniedPerm, deniedPerm, deniedPerm] as const;
 
   return (
     <div className="oyk-page-settings-members">
@@ -22,83 +27,23 @@ export default function OykSettingsMembers() {
         <OykCard>
           <OykHeading title={t("Roles & Permissions")} variant="card" />
           <OykTable size="sm">
-            <OykTable.Head cols={["", t("Owner"), t("Administrator"), t("Moderator"), t("Member"), t("Viewer")]}>
-              <td>&nbsp;</td>
-              <th>{t("Owner")}</th>
-              <th>{t("Administrator")}</th>
-              <th>{t("Moderator")}</th>
-              <th>{t("Member")}</th>
-              <th>{t("Viewer")}</th>
-            </OykTable.Head>
-            <OykTable.Body>
-              <tr className="oyk-table-row">
-                <OykTable.Cell>{t("View Encyclopedia")}</OykTable.Cell>
-                <OykTable.Cell>{isOwner ? <IconCheck color="var(--oyk-c-accent)" /> : <IconMinus />}</OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-              </tr>
-              <tr className="oyk-table-row">
-                <OykTable.Cell>
-                  {t("Create Encyclopedia entries")}
-                  <br />
-                  Lorem ipsum
-                </OykTable.Cell>
-                <OykTable.Cell>{isOwner ? <IconCheck color="var(--oyk-c-accent)" /> : <IconMinus />}</OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-              </tr>
-              <tr className="oyk-table-row">
-                <OykTable.Cell>{t("Edit Encyclopedia entries")}</OykTable.Cell>
-                <OykTable.Cell>{isOwner ? <IconCheck color="var(--oyk-c-accent)" /> : <IconMinus />}</OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-              </tr>
-              <tr className="oyk-table-row">
-                <OykTable.Cell>{t("Delete Encyclopedia entries")}</OykTable.Cell>
-                <OykTable.Cell>{isOwner ? <IconCheck color="var(--oyk-c-accent)" /> : <IconMinus />}</OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-                <OykTable.Cell>
-                  <IconMinus color="var(--oyk-card-fg-muted)" />
-                </OykTable.Cell>
-              </tr>
+            <OykTable.Head
+              cols={["", t("Owner"), t("Editor"), t("Moderator"), t("Member"), t("Viewer")]}
+              justify="center"
+            />
+            <OykTable.Body justifyFirst="start" justify="center">
+              <OykTable.Row
+                cols={[t("View Encyclopedia"), ...roleColumns]}
+              />
+              <OykTable.Row
+                cols={[t("Create Encyclopedia entries"), ...roleColumns]}
+              />
+              <OykTable.Row
+                cols={[t("Edit Encyclopedia entries"), ...roleColumns]}
+              />
+              <OykTable.Row
+                cols={[t("Delete Encyclopedia entries"), ...roleColumns]}
+              />
             </OykTable.Body>
           </OykTable>
         </OykCard>
