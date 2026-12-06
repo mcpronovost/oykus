@@ -407,7 +407,7 @@ export default function OykDev() {
               placeholder="ada@oykus.app"
               value={form.email}
               onChange={(value) => updateField("email", String(value))}
-              icon={IconBell}
+              start={IconBell}
             />
             <OykForm.Field
               name="password"

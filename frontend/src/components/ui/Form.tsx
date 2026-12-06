@@ -1,6 +1,7 @@
 import type {
   ChangeEvent,
   HTMLAttributes,
+  MouseEventHandler,
   ReactNode,
   SubmitEvent,
 } from "react";
@@ -20,6 +21,7 @@ import { getValidityMessage, oykClass } from "@/utils";
 import { useTranslation } from "@/services/translation";
 import OykAlert from "./Alert";
 import OykScrollbar from "./Scrollbar";
+import OykTooltip from "./Tooltip";
 
 const SELECT_MENU_MAX_HEIGHT = 240;
 const SELECT_OPTION_HEIGHT = 34;
@@ -89,7 +91,12 @@ interface OykFormFieldProps extends Omit<
   helptext?: string;
   helplist?: OykFormFieldChecklistItem[];
   options?: OykFormFieldOption[];
-  icon?: Icon;
+  start?: Icon;
+  end?: Icon;
+  startTooltip?: ReactNode;
+  endTooltip?: ReactNode;
+  onClickStart?: MouseEventHandler<HTMLElement>;
+  onClickEnd?: MouseEventHandler<HTMLElement>;
   value?: string | boolean | string[];
   min?: number;
   max?: number;
@@ -164,7 +171,12 @@ function OykFormField({
   helptext,
   helplist,
   options = [],
-  icon: IconComponent,
+  start: StartIcon,
+  end: EndIcon,
+  startTooltip,
+  endTooltip,
+  onClickStart,
+  onClickEnd,
   value = "",
   min,
   max,
@@ -406,10 +418,18 @@ function OykFormField({
           disabled && "oyk-disabled",
         )}
       >
-        {IconComponent ? (
-          <div className="oyk-form-field-input-prepend">
-            <IconComponent size={19} />
-          </div>
+        {StartIcon ? (
+          <OykTooltip content={startTooltip} className="oyk-form-field-input-icon-tooltip">
+            {onClickStart ? (
+              <button type="button" className="oyk-form-field-input-prepend oyk-clickable" disabled={disabled} onClick={onClickStart} aria-label={label || name}>
+                <StartIcon size={19} />
+              </button>
+            ) : (
+              <div className="oyk-form-field-input-prepend">
+                <StartIcon size={19} />
+              </div>
+            )}
+          </OykTooltip>
         ) : null}
         <div className="oyk-form-field-input-content">
           {isCheckbox ? (
@@ -610,6 +630,19 @@ function OykFormField({
           >
             <IconDirection size={19} />
           </button>
+        ) : null}
+        {EndIcon ? (
+          <OykTooltip content={endTooltip} className="oyk-form-field-input-icon-tooltip">
+            {onClickEnd ? (
+              <button type="button" className="oyk-form-field-input-append oyk-clickable" disabled={disabled} onClick={onClickEnd} aria-label={label || name}>
+                <EndIcon size={19} />
+              </button>
+            ) : (
+              <div className="oyk-form-field-input-append">
+                <EndIcon size={19} />
+              </div>
+            )}
+          </OykTooltip>
         ) : null}
       </div>
       {isSelect && selectOpen

@@ -2,7 +2,7 @@ import "@/assets/styles/pages/_account.scss";
 import type { ChangeEvent } from "react";
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { IconEye, IconCircleDashedX, IconUser, IconPhoto, IconAlertTriangle } from "@tabler/icons-react";
+import { IconEye, IconCircleDashedX, IconUser, IconPhoto, IconAlertTriangle, IconLockSpark } from "@tabler/icons-react";
 import {
   ApiError,
   queryKeys,
@@ -262,6 +262,7 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
                   onChange={(value) => changeDetail("slug", value)}
                   helptext={t(user.isSlugAuto ? "" : "Use lowercase letters, numbers, and single hyphens between words.")}
                   max={120}
+                  start={user.isSlugAuto ? IconLockSpark : undefined}
                   disabled={isBusy || user.isSlugAuto}
                 />
               </OykGrid.Col>
