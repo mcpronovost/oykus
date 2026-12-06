@@ -1,8 +1,9 @@
+import { transliterate } from "transliteration";
 import { ConflictError } from "./errors/index.js";
 import { isUuid } from "./validate.js";
 
 export function slugify(value) {
-  return String(value ?? "")
+  return transliterate(String(value ?? ""), { unknown: "" })
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
