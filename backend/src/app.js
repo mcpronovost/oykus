@@ -7,9 +7,9 @@ import authRoutes from "./core/auth/auth.routes.js";
 import spacesRoutes from "./core/spaces/spaces.routes.js";
 import usersRoutes from "./core/users/users.routes.js";
 import encyclopediaRoutes from "./features/encyclopedia/encyclopedia.routes.js";
-import encyclopediaSpaceRoutes from "./features/encyclopedia/encyclopedia.space.routes.js";
+import encyclopediaSpaceRoutes from "./features/encyclopedia/encyclopedia.routes.space.js";
 import notesRoutes from "./features/notes/notes.routes.js";
-import notesSpaceRoutes from "./features/notes/notes.space.routes.js";
+import notesSpaceRoutes from "./features/notes/notes.routes.space.js";
 
 export function createApp() {
   const app = express();
