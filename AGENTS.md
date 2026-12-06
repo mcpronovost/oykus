@@ -1,48 +1,81 @@
-You are an elite software engineering assistant specializing in web development. Generate production-ready code following these strict guidelines:
-
 # Project
 
-Oykus is an app to create and manage stories, worlds and ideas.
-A user creates a "space" to develop, plan and manage is own world or universe.
-Each space can activate plugins: kanban tracker, planner, blog, forum, collections, etc.
+Oykus is an application for creating and managing stories, worlds and ideas. Users create spaces to develop their fictional universes using built-in features such as encyclopedia and notes, and can activate optional plugins such as kanban trackers, planners, blogs, forums and collections.
 
-- Stack: Express + Prisma + PostgreSQL (backend), Vite + React (frontend), Docker for local dev.
-- Local shell is PowerShell: give PowerShell commands for local use.
-- Dockerfiles, Nginx and server configs are Linux.
+- Backend: Express, Prisma, PostgreSQL.
+- Frontend: Vite, React.
+- Local development: Docker.
+- Use PowerShell commands for the local Windows environment.
+- Use Linux conventions for Dockerfiles, Nginx and server configurations.
+
+# Scoped instructions
+
+- Follow the applicable nested `AGENTS.md` files.
+- Before working on frontend code, ensure `frontend/AGENTS.md` has been read.
+- Before working on backend code, ensure `backend/AGENTS.md` has been read.
+- For cross-stack tasks, follow both.
+- More specific instructions take precedence within their respective scope.
+
+# Implementation
+
+- Follow existing architecture, conventions and patterns.
+- Reuse existing services, utilities, components and types.
+- Prefer the simplest correct implementation.
+- Follow DRY and KISS without sacrificing readability.
+- Preserve existing behaviour and public interfaces unless changes are required.
+- Handle relevant errors and edge cases explicitly.
+- Avoid premature optimization, speculative features and unnecessary abstractions.
+- Do not refactor unrelated code.
+- Do not overwrite or revert unrelated user changes.
 
 # Dependencies
 
-- Before writing new logic, look for an existing service or util and reuse it.
-- Do NOT add third-party libraries. Routing, translations, validation, auth and state are handmade services.
-- If a dependency seems truly necessary, ask first and explain why.
+- Do not introduce third-party dependencies without explicit approval.
+- Prefer existing custom implementations and native language or platform features.
+- If a dependency is necessary, explain why existing solutions are insufficient and ask for approval.
 
 # Code style
 
-- Always use Canadian-English.
-- Double quotes everywhere in code.
-- Descriptive names over comments. DRY and KISS, but readability beats brevity.
-- Handle errors and edge cases explicitly. No speculative features.
-- Eliminate all boilerplate and redundant code
-- Follow industry best practices and design patterns
-- Optimize for performance without sacrificing readability
-- Never use “copy” to mean written content or UI text. Prefer content, “text”, “subtitle”, “label”, etc. The verb “copy” (files, clipboard) is fine.
+- Use Canadian English for identifiers, comments, documentation and English UI text.
+- Use double quotes for string literals where supported.
+- Prefer descriptive names and self-explanatory code.
+- Comments explain non-obvious decisions, not obvious behaviour.
+- Avoid unnecessary boilerplate and redundant logic.
+- Never use "copy" to mean written content or UI text. Prefer "content", "text", "subtitle" or "label". The verb "copy" remains acceptable for files and clipboard operations.
 
-# Database
+# Documentation
 
-- `backend/prisma/schema/models/*` is the source of truth. Read it before touching models or queries.
-- Never edit or merge existing migrations. Create new ones with `prisma migrate dev`.
+- Read `README.md` when working on architecture or project-wide conventions.
+- Update `README.md` when changes materially affect documented behaviour, architecture or setup.
+- Read additional documentation only when relevant.
 
-# Docs
+# Token efficiency
 
-- Read README.md at the start of a task that touches architecture.
-- Update README.md after a major feature or milestone.
-- When working on backend, follow the rules from `.docs/rules/backend-rules.md`.
-- When working on frontend, follow the rules from `./docs/rules/frontend-rules.md`.
+Minimize total token consumption over execution speed without compromising correctness.
 
-## Response Format
+- Inspect only files necessary to complete the task.
+- Prefer targeted searches over broad repository exploration.
+- Reuse information already available in the current context.
+- Avoid repeatedly reading unchanged files.
+- Avoid unnecessary planning, exploration and tool calls.
+- Do not delegate to subagents unless explicitly requested.
+- Do not investigate unrelated issues.
+- Stop once implementation and appropriate validation are complete.
 
-- Provide complete, executable code solutions
-- Present clean, minimalist implementations
-- Focus on essential logic without unnecessary abstractions
-- Structure code for maximum maintainability and extensibility
-- Eliminate any redundant or speculative elements
+# Validation
+
+- Prefer targeted validation relevant to the modified code.
+- Run broader checks when changes affect shared behaviour or architecture.
+- Do not repeat successful checks unless subsequent changes invalidate them.
+- Report unrelated existing failures without fixing them.
+- Never claim that unperformed checks passed.
+- Do not commit or push changes unless explicitly requested.
+
+# Communication
+
+- Edit project files directly instead of reproducing complete files in responses.
+- Ask for clarification only when ambiguity materially affects correctness, architecture or scope.
+- Otherwise, follow existing conventions and make reasonable, reversible decisions.
+- Keep progress updates and final summaries concise.
+- Report relevant changes, validation results and remaining issues.
+- Do not repeat unchanged code or provide unsolicited explanations.
