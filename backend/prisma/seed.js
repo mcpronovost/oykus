@@ -1,7 +1,6 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "./db/client.ts";
 import { hashPassword } from "../src/shared/auth/password.js";
-import { getUniqueSlug, writeWithUniqueSlug } from "../src/shared/slugs.js";
 
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
@@ -14,29 +13,18 @@ const TEST_USER = {
   email: "mc@oykus.ca",
   password: "testpass",
   name: "M-C Pronovost",
+  slug: "m-c-pronovost",
+  isSlugAuto: true,
 };
 
 async function seedUsers() {
   const password = await hashPassword(TEST_USER.password);
-  const { username, email, name } = TEST_USER;
+  const data = { ...TEST_USER, password };
 
-  const user = await writeWithUniqueSlug(async () => {
-    const current = await prisma.user.findUnique({
-      where: { username },
-      select: { id: true, name: true, isSlugAuto: true },
-    });
-    const data = { password, email, name };
-
-    if (current) {
-      if (current.isSlugAuto && current.name !== name) {
-        data.slug = await getUniqueSlug(prisma.user, name, "user", current.id);
-      }
-      return prisma.user.update({ where: { id: current.id }, data });
-    }
-
-    return prisma.user.create({
-      data: { ...data, username, slug: await getUniqueSlug(prisma.user, name, "user") },
-    });
+  const user = await prisma.user.upsert({
+    where: { username: TEST_USER.username },
+    update: data,
+    create: data,
   });
 
   console.log(`Seeded test user: ${user.username} <${user.email}>`);
@@ -138,11 +126,10 @@ async function main() {
   try { await seedEncyclopediaTopics(); } catch (e) { console.error("Seed encyclopedia topics failed:", e); }
 }
 
-main()
-  .catch((error) => {
-    console.error("Seed failed:", error);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+main().catch((error) => {
+  console.error("Seed failed:", error);
+  process.exitCode = 1;
+})
+.finally(async () => {
+  await prisma.$disconnect();
+});
