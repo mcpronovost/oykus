@@ -215,7 +215,7 @@
           opacity: 0.45;
           cursor: not-allowed;
 
-          &:hover {
+          &:not(:disabled):hover {
             background: transparent;
             color: var(--oyk-card-fg);
           }
@@ -311,8 +311,13 @@
             color: var(--oyk-card-fg);
           }
 
-          &:active {
+          &:not(:disabled):active {
             color: var(--oyk-card-fg-muted);
+          }
+
+          &:disabled {
+            cursor: default;
+            opacity: 0.45;
           }
         }
       }

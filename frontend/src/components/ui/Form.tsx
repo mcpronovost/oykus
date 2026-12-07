@@ -93,6 +93,8 @@ interface OykFormFieldProps extends Omit<
   options?: OykFormFieldOption[];
   start?: Icon;
   end?: Icon;
+  startDisabled?: boolean;
+  endDisabled?: boolean;
   startTooltip?: ReactNode;
   endTooltip?: ReactNode;
   onClickStart?: MouseEventHandler<HTMLElement>;
@@ -173,6 +175,8 @@ function OykFormField({
   options = [],
   start: StartIcon,
   end: EndIcon,
+  startDisabled = false,
+  endDisabled = false,
   startTooltip,
   endTooltip,
   onClickStart,
@@ -421,7 +425,7 @@ function OykFormField({
         {StartIcon ? (
           <OykTooltip content={startTooltip} className="oyk-form-field-input-icon-tooltip">
             {onClickStart ? (
-              <button type="button" className="oyk-form-field-input-prepend oyk-clickable" disabled={disabled} onClick={onClickStart} aria-label={label || name}>
+              <button type="button" className="oyk-form-field-input-prepend oyk-clickable" disabled={startDisabled} onClick={onClickStart} aria-label={label || name}>
                 <StartIcon size={19} />
               </button>
             ) : (
@@ -634,7 +638,7 @@ function OykFormField({
         {EndIcon ? (
           <OykTooltip content={endTooltip} className="oyk-form-field-input-icon-tooltip">
             {onClickEnd ? (
-              <button type="button" className="oyk-form-field-input-append oyk-clickable" disabled={disabled} onClick={onClickEnd} aria-label={label || name}>
+              <button type="button" className="oyk-form-field-input-append oyk-clickable" disabled={endDisabled} onClick={onClickEnd} aria-label={label || name}>
                 <EndIcon size={19} />
               </button>
             ) : (

@@ -263,6 +263,8 @@ function ProfileForm({ user }: { user: TypePublicUser }) {
                   helptext={t(user.isSlugAuto ? "" : "Use lowercase letters, numbers, and single hyphens between words.")}
                   max={120}
                   start={user.isSlugAuto ? IconLockSpark : undefined}
+                  startTooltip={user.isSlugAuto ? t("Upgrade to choose your own identifier") : undefined}
+                  onClickStart={user.isSlugAuto ? () => n("pricing") : undefined}
                   disabled={isBusy || user.isSlugAuto}
                 />
               </OykGrid.Col>

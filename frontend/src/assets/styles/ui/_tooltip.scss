@@ -16,8 +16,9 @@
     color: var(--oyk-card-fg);
     font-size: 0.75rem;
     font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
+    line-height: 1.2;
+    white-space: wrap;
+    max-width: 320px;
     position: fixed;
     top: 0;
     left: 0;
