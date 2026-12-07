@@ -148,7 +148,6 @@ export async function updateSpaceCover(userId, spaceId, webpBuffer) {
 
 export async function deleteSpaceRecords(tx, spaceId) {
   await tx.spaceMember.deleteMany({ where: { spaceId } });
-  await tx.spaceRole.deleteMany({ where: { spaceId } });
   return tx.space.delete({ where: { id: spaceId }, select: { cover: true } });
 }
 
