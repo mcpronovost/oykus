@@ -36,6 +36,14 @@
       &:first-child > &-content {
         justify-content: var(--oyk-table-justify-first, var(--oyk-table-justify, start));
       }
+
+      &-divider {
+        color: var(--oyk-c-accent);
+        font-size: 0.75rem;
+        line-height: 1.2;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
     }
   }
 

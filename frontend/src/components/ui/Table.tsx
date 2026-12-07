@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { oykClass } from "@/utils";
 
 type Justify = "start" | "center" | "end";
 
@@ -11,6 +12,8 @@ type TableCellProps = {
   children?: ReactNode;
   label?: ReactNode;
   justify?: Justify;
+  colspan?: number;
+  divider?: boolean;
 };
 
 type TableColumn = ReactNode | TableCellProps;
@@ -48,16 +51,16 @@ function justifyStyle({ justify, justifyFirst }: TableJustifyProps) {
 }
 
 function renderCell(
-  { children, label, justify }: TableCellProps,
+  { children, label, justify, colspan, divider }: TableCellProps,
   Tag: "td" | "th" = "td",
   index?: number,
 ) {
   const className = Tag === "th" ? "oyk-table-head-cell" : "oyk-table-row-cell";
 
   return (
-    <Tag key={index} className={className} scope={Tag === "th" ? "col" : undefined}>
+    <Tag key={index} className={className} scope={Tag === "th" ? "col" : undefined} colSpan={colspan}>
       <div
-        className={`${className}-content`}
+        className={oykClass(`${className}-content`, divider && `${className}-divider`)}
         style={justify ? { justifyContent: justify } : undefined}
       >
         {children ?? label}

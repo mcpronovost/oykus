@@ -1,8 +1,9 @@
 enum SpaceRole {
   OWNER
+  MANAGER
   EDITOR
-  CONTRIBUTOR
-  VIEWER
+  COLLABORATOR
+  GUEST
 }
 
 model Space {

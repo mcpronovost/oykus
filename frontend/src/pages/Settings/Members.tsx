@@ -12,11 +12,8 @@ export default function OykSettingsMembers() {
 
   if (!user || !space || !spaceId) return null;
 
-  const isOwner = user.id === space.ownerId;
-  const grantedPerm = <IconCheck color="var(--oyk-c-accent)" />;
-  const deniedPerm = <IconMinus color="var(--oyk-card-fg-muted)" />;
-
-  const roleColumns = [isOwner ? grantedPerm : deniedPerm, deniedPerm, deniedPerm, deniedPerm, deniedPerm] as const;
+  const ALLOW = <IconCheck color="var(--oyk-c-accent)" />;
+  const DENY = <IconMinus color="var(--oyk-card-fg-muted)" />;
 
   return (
     <div className="oyk-page-settings-members">
@@ -28,21 +25,74 @@ export default function OykSettingsMembers() {
           <OykHeading title={t("Roles & Permissions")} variant="card" />
           <OykTable size="sm">
             <OykTable.Head
-              cols={["", t("Owner"), t("Editor"), t("Moderator"), t("Member"), t("Viewer")]}
+              cols={["", t("Owner"), t("Manager"), t("Editor"), t("Collaborator"), t("Guest")]}
               justify="center"
             />
             <OykTable.Body justifyFirst="start" justify="center">
               <OykTable.Row
-                cols={[t("View Encyclopedia"), ...roleColumns]}
+                cols={[t("Edit Space"), ALLOW, ALLOW, DENY, DENY, DENY]}
               />
               <OykTable.Row
-                cols={[t("Create Encyclopedia entries"), ...roleColumns]}
+                cols={[t("Delete Space"), ALLOW, DENY, DENY, DENY, DENY]}
               />
               <OykTable.Row
-                cols={[t("Edit Encyclopedia entries"), ...roleColumns]}
+                cols={[t("Add Space Members"), ALLOW, ALLOW, DENY, DENY, DENY]}
               />
               <OykTable.Row
-                cols={[t("Delete Encyclopedia entries"), ...roleColumns]}
+                cols={[t("Edit Space Members"), ALLOW, ALLOW, DENY, DENY, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Delete Space Members"), ALLOW, ALLOW, DENY, DENY, DENY]}
+              />
+            </OykTable.Body>
+            <OykTable.Body justifyFirst="start" justify="center">
+              <OykTable.Row>
+                <OykTable.Cell colspan={6} divider>
+                  {t("Encyclopedia")}
+                </OykTable.Cell>
+              </OykTable.Row>
+              <OykTable.Row
+                cols={[t("View Encyclopedia"), ALLOW, ALLOW, ALLOW, ALLOW, ALLOW]}
+              />
+              <OykTable.Row
+                cols={[t("Create Encyclopedia entries"), ALLOW, ALLOW, ALLOW, ALLOW, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Edit own Encyclopedia entries"), ALLOW, ALLOW, ALLOW, ALLOW, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Edit any Encyclopedia entries"), ALLOW, ALLOW, ALLOW, DENY, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Delete own Encyclopedia entries"), ALLOW, ALLOW, ALLOW, ALLOW, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Delete any Encyclopedia entries"), ALLOW, ALLOW, DENY, DENY, DENY]}
+              />
+            </OykTable.Body>
+            <OykTable.Body justifyFirst="start" justify="center">
+              <OykTable.Row>
+                <OykTable.Cell colspan={6} divider>
+                  {t("Notes")}
+                </OykTable.Cell>
+              </OykTable.Row>
+              <OykTable.Row
+                cols={[t("View Notes"), ALLOW, ALLOW, ALLOW, ALLOW, ALLOW]}
+              />
+              <OykTable.Row
+                cols={[t("Create notes"), ALLOW, ALLOW, ALLOW, ALLOW, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Edit own notes"), ALLOW, ALLOW, ALLOW, ALLOW, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Edit any notes"), ALLOW, ALLOW, ALLOW, DENY, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Delete own notes"), ALLOW, ALLOW, ALLOW, ALLOW, DENY]}
+              />
+              <OykTable.Row
+                cols={[t("Delete any notes"), ALLOW, ALLOW, DENY, DENY, DENY]}
               />
             </OykTable.Body>
           </OykTable>
