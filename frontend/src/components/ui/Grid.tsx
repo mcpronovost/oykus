@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { oykClass } from "@/utils";
 
 type BreakpointType = "sm" | "md" | "lg" | "xl" | "xxl";

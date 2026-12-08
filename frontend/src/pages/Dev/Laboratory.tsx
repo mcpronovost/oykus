@@ -1,10 +1,6 @@
-import { useTranslation } from "@/services/translation";
-import { OykResult } from "@/components/common";
 import { OykGrid } from "@/components/ui";
 
 export default function OykDevLaboratory() {
-  const { t } = useTranslation();
-
   return (
     <div className="oyk-dev-laboratory">
       <OykGrid>

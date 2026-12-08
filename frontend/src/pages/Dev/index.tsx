@@ -1,4 +1,4 @@
-import { OykAlert, OykGrid, OykHeading, OykScrollbar, OykTooltip } from "@/components/ui";
+import { OykGrid } from "@/components/ui";
 
 export default function OykDev() {
   return (

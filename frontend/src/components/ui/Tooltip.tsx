@@ -21,8 +21,8 @@ function placeTooltip(
   placement: OykTooltipPlacement,
   offset: number,
 ) {
-  let top = 0;
-  let left = 0;
+  let top;
+  let left;
 
   if (placement === "right") {
     left = trigger.right + offset;
