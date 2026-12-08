@@ -39,7 +39,7 @@ export default function OykEncyclopedia() {
   });
 
   const topics = stats?.topics ?? [];
-  const totalEntries = stats?.total ?? 0;
+  const maxTopicCount = topics.length > 0 ? Math.max(...topics.map((topic) => topic.count)) : 1;
 
   const handleEntryClick = (entry: TypeEncyclopediaEntry) => {
     setDrawerEntry(entry);
@@ -90,7 +90,7 @@ export default function OykEncyclopedia() {
                     label={t(`encyclopedia.topic.${topic.slug}`)}
                     route={`encyclopedia-${topic.slug}`}
                     value={topic.count}
-                    total={totalEntries}
+                    total={maxTopicCount}
                     icon={getIcon(topic.icon)}
                     color={topic.color}
                   />
@@ -118,3 +118,4 @@ export default function OykEncyclopedia() {
     </div>
   );
 }
+
