@@ -1,11 +1,11 @@
 import type { TypeLang } from "@/services/translation/types";
 import type { TypeRoute, TypeRouteParams, TypeRouterContextValue, TypeRouterProviderProps } from "./types";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, type Context } from "react";
 import { useAuth } from "@/services/auth";
 import { ROUTES } from "./routes";
 import { buildLocalizedPath, buildRoutePath, getBreadcrumbs, getLangFromPath, resolveRoute } from "./utils";
 
-const RouterContext =
+const RouterContext: Context<TypeRouterContextValue | undefined> =
   import.meta.hot?.data.RouterContext ?? createContext<TypeRouterContextValue | undefined>(undefined);
 
 if (import.meta.hot) {
@@ -33,26 +33,15 @@ const INITIAL_STATE: TypeRouterContextValue = {
 
 export function RouterProvider({ children }: TypeRouterProviderProps) {
   const { isAuth, isLoading } = useAuth();
-  const [history, setHistory] = useState<string[]>(INITIAL_STATE.history);
-  const [lang, setLang] = useState<TypeLang>(INITIAL_STATE.lang);
-  const [route, setRoute] = useState<TypeRoute | null>(INITIAL_STATE.route);
-  const [params, setParams] = useState<TypeRouteParams>(INITIAL_STATE.params);
-
-  const applyRouteResult = (pathname: string, language: TypeLang, authenticated: boolean) => {
-    const { result, pathname: resolvedPath } = resolveRoute(pathname, language, authenticated);
-
-    if (resolvedPath !== window.location.pathname) {
-      window.history.replaceState({}, "", resolvedPath);
-      setHistory((current) => {
-        if (current.length === 0) return [resolvedPath];
-        return [...current.slice(0, -1), resolvedPath];
-      });
-    }
-
-    setLang(language);
-    setRoute(result?.route || null);
-    setParams(result?.params || {});
-  };
+  const [paths, setPaths] = useState<string[]>(INITIAL_STATE.history);
+  const pathname = paths[paths.length - 1];
+  const lang = getLangFromPath(pathname);
+  const { result, pathname: resolvedPath } = resolveRoute(pathname, lang, isLoading ? false : isAuth);
+  const route = result?.route || null;
+  const params = result?.params || {};
+  if (!isLoading && resolvedPath !== pathname) {
+    setPaths([...paths.slice(0, -1), resolvedPath]);
+  }
 
   const navigate = (name: string, routeParams: TypeRouteParams = {}, language: TypeLang = lang) => {
     const routePath = buildRoutePath(name, routeParams, language);
@@ -62,16 +51,14 @@ export function RouterProvider({ children }: TypeRouterProviderProps) {
       if (fallbackRoute && fallbackPath !== undefined) {
         const nextPath = buildLocalizedPath(fallbackPath, language);
         window.history.pushState({}, "", nextPath);
-        setHistory((current) => [...current, nextPath]);
-        applyRouteResult(nextPath, language, isAuth);
+        setPaths((current) => [...current, nextPath]);
       }
       return;
     }
 
     const nextPath = buildLocalizedPath(routePath, language);
     window.history.pushState({}, "", nextPath);
-    setHistory((current) => [...current, nextPath]);
-    applyRouteResult(nextPath, language, isAuth);
+    setPaths((current) => [...current, nextPath]);
   };
 
   const refresh = () => {
@@ -93,23 +80,22 @@ export function RouterProvider({ children }: TypeRouterProviderProps) {
   }, [lang]);
 
   useEffect(() => {
-    if (isLoading) return;
-    applyRouteResult(window.location.pathname, getLangFromPath(window.location.pathname), isAuth);
-  }, [isAuth, isLoading]);
+    if (!isLoading && resolvedPath !== window.location.pathname) {
+      window.history.replaceState({}, "", resolvedPath);
+    }
+  }, [isLoading, paths, resolvedPath]);
 
   useEffect(() => {
     const onPopState = () => {
-      if (isLoading) return;
-      const newLang = getLangFromPath(window.location.pathname);
-      applyRouteResult(window.location.pathname, newLang, isAuth);
-      setHistory((h) => [...h, window.location.pathname]);
+      const nextPath = window.location.pathname;
+      setPaths((current) => [...current, nextPath]);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [isAuth, isLoading]);
+  }, []);
 
   return (
-    <RouterContext.Provider value={{ route, params, lang, history, breads, n: navigate, routeTitle, refresh }}>
+    <RouterContext.Provider value={{ route, params, lang, history: paths, breads, n: navigate, routeTitle, refresh }}>
       {children}
     </RouterContext.Provider>
   );
