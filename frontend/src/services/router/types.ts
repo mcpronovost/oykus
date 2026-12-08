@@ -5,7 +5,7 @@ export type TypeRouteParams = Record<string, string>;
 
 export interface TypeRoute {
   name: string;
-  component?: LazyExoticComponent<ComponentType<any>>;
+  component?: LazyExoticComponent<ComponentType<unknown>>;
   paths: Partial<Record<TypeLang, string>>;
   labels?: Partial<Record<TypeLang, string>>;
   params?: TypeRouteParams;
