@@ -45,7 +45,7 @@ const TEST_DATA = [
 ];
 
 const OykKanban = () => {
-  const [statuses, setStatuses] = useState(TEST_DATA);
+  const [statuses, _setStatuses] = useState(TEST_DATA);
 
   return (
     <div className="oyk-kanban">

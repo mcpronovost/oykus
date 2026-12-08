@@ -10,7 +10,7 @@ interface OykStatsProps {
 interface OykStatProps {
   label: string;
   value: string | number;
-  valueColor?: "accent" | "success" | "danger" | "info" | "warning" | "special";
+  valueColor?: string;
 }
 
 function OykStat({ label, value, valueColor }: OykStatProps) {

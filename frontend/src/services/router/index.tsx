@@ -1,6 +1,7 @@
+import type { Context } from "react";
 import type { TypeLang } from "@/services/translation/types";
 import type { TypeRoute, TypeRouteParams, TypeRouterContextValue, TypeRouterProviderProps } from "./types";
-import { createContext, useContext, useEffect, useState, type Context } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "@/services/auth";
 import { ROUTES } from "./routes";
 import { buildLocalizedPath, buildRoutePath, getBreadcrumbs, getLangFromPath, resolveRoute } from "./utils";

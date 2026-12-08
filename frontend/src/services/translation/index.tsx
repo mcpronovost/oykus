@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Context } from "react";
 import type {
   TypeLang,
   TypeTranslationDict,
@@ -12,7 +12,7 @@ import type {
 import { Fragment, createContext, useContext } from "react";
 import { DEFAULT_LANG, loadTranslations } from "./utils";
 
-const TranslationContext =
+const TranslationContext: Context<TypeTranslationContextValue | undefined> =
   import.meta.hot?.data.TranslationContext ?? createContext<TypeTranslationContextValue | undefined>(undefined);
 
 if (import.meta.hot) {

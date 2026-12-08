@@ -4,7 +4,7 @@ import { oykClass } from "@/utils";
 type OykCardProps = {
   children: React.ReactNode;
   pad?: "sm" | "md" | "lg" | "xl";
-  gradient?: "accent" | "success" | "danger" | "info" | "warning" | "special";
+  gradient?: string;
   color?: string;
   outlined?: boolean;
   hoverable?: boolean;

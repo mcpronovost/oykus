@@ -1,6 +1,6 @@
 interface OykProgressBarProps {
   value: number;
-  color?: "accent" | "success" | "danger" | "info" | "warning" | "special";
+  color?: string;
 }
 
 export default function OykProgressBar({

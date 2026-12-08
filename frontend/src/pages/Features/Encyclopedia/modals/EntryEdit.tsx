@@ -44,6 +44,10 @@ export default function OykEncyclopediaModalsEditEntry({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [modalDeleteOpen, setModalDeleteOpen] = useState(false);
 
+  if (!topicSlug || !spaceId) {
+    return null;
+  }
+
   const { data: categories = [] } = useQuery({
     queryKey: queryKeys.encyclopedia.categories(topicSlug),
     queryFn: () => listEncyclopediaCategories(topicSlug!),
