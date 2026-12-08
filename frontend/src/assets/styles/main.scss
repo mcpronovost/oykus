@@ -34,12 +34,13 @@
 @use "./common/masonry" as common-masonry;
 @use "./common/result" as pages-result;
 
+// Core
+@use "./core/header" as core-header;
+@use "./core/sidebar" as core-sidebar;
+@use "./core/footer" as core-footer;
+@use "./core/loading" as core-loading;
+
 // Pages
 @use "./pages/home" as pages-home;
 @use "./pages/register" as pages-register;
 @use "./pages/logout" as pages-logout;
-
-// Core
-@use "./core/header" as core-header;
-@use "./core/sidebar" as core-sidebar;
-@use "./core/loading" as core-loading;

@@ -1,4 +1,4 @@
-import { OykCoreHeader, OykCoreSidebar } from "@/components/core";
+import { OykCoreHeader, OykCoreSidebar, OykCoreFooter } from "@/components/core";
 import { OykScrollbar } from "@/components/ui";
 
 interface OykLayoutProps {
@@ -13,13 +13,14 @@ export default function OykLayout({ children, hidden }: OykLayoutProps) {
     <div className="oyk-core">
       <OykCoreHeader />
       <OykCoreSidebar />
-      <div className="oyk-core-main">
+      <main className="oyk-core-main">
         <div className="oyk-core-main-content">
           <OykScrollbar>
             {children}
+            <OykCoreFooter />
           </OykScrollbar>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
