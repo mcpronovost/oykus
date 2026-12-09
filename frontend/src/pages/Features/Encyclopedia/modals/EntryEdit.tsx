@@ -44,14 +44,10 @@ export default function OykEncyclopediaModalsEditEntry({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [modalDeleteOpen, setModalDeleteOpen] = useState(false);
 
-  if (!topicSlug || !spaceId) {
-    return null;
-  }
-
   const { data: categories = [] } = useQuery({
-    queryKey: queryKeys.encyclopedia.categories(topicSlug),
-    queryFn: () => listEncyclopediaCategories(topicSlug!),
-    enabled: Boolean(modalOpen && topicSlug),
+    queryKey: queryKeys.encyclopedia.categories(topicSlug ?? ""),
+    queryFn: () => listEncyclopediaCategories(topicSlug ?? ""),
+    enabled: Boolean(modalOpen && topicSlug && spaceId),
   });
 
   useEffect(() => {
@@ -64,6 +60,10 @@ export default function OykEncyclopediaModalsEditEntry({
     setError(null);
     setIsSubmitting(false);
   }, [modalOpen, entry]);
+
+  if (!topicSlug || !spaceId) {
+    return null;
+  }
 
   const updateField = <K extends keyof typeof INITIAL_FORM>(
     key: K,
