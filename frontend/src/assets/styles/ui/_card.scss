@@ -33,13 +33,13 @@
   }
 
   &-outlined {
-    --oyk-card-outlined: color-mix(in srgb, var(--oyk-card-fg) 20%, var(--oyk-card-divider));
+    --oyk-card-outlined: var(--oyk-card-divider-hover);
   
     border-color: var(--oyk-card-outlined);
   }
 
   &-hoverable {
-    --oyk-card-hoverable: color-mix(in srgb, var(--oyk-card-fg) 20%, var(--oyk-card-divider));
+    --oyk-card-hoverable: var(--oyk-card-divider-hover);
 
     &:hover,
     &:focus,
