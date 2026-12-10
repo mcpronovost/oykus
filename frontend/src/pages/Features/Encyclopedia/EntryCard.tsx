@@ -1,5 +1,5 @@
 import type { TypeEncyclopediaEntry } from "@/services/api";
-import { getIcon, oykClass, oykTimeAgo } from "@/utils";
+import { DEFAULT_ICON, ICONS, oykClass, oykTimeAgo } from "@/utils";
 import { useAuth } from "@/services/auth";
 import { useTranslation } from "@/services/translation";
 import { OykCard, OykClamp, OykCode } from "@/components/ui";
@@ -16,7 +16,7 @@ export default function OykEncyclopediaEntryCard({
   const { user } = useAuth();
   const { t } = useTranslation();
 
-  const TopicIcon = getIcon(entry.topic?.icon);
+  const TopicIcon = ICONS[entry.topic?.icon ?? ""] ?? DEFAULT_ICON;
 
   return (
     <OykCard hoverable clickable grow onClick={onClick}>
