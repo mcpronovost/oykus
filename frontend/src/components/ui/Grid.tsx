@@ -7,6 +7,7 @@ type SizeType =
 
 interface OykGridProps {
   children: React.ReactNode;
+  nop?: boolean;
 }
 
 interface OykGridRowProps {
@@ -61,8 +62,8 @@ function OykGridCol({ children, size = 24, flex, justify, wrap = false }: OykGri
 }
 
 const OykGrid = Object.assign(
-  function OykGrid({ children }: OykGridProps) {
-    return <div className="oyk-grid">{children}</div>;
+  function OykGrid({ children, nop }: OykGridProps) {
+    return <div className={oykClass("oyk-grid", nop && "oyk-grid-nop")}>{children}</div>;
   },
   {
     Row: OykGridRow,

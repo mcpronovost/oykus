@@ -8,6 +8,7 @@ interface OykButtonProps {
   type?: "button" | "submit" | "reset";
   form?: string;
   label?: string;
+  "aria-label"?: string;
   start?: Icon;
   end?: Icon;
   iconSize?: number;
@@ -36,6 +37,7 @@ export default function OykButton({
   type = "button",
   form,
   label,
+  "aria-label": ariaLabel,
   start: IconStart,
   end: IconEnd,
   iconSize = 15,
@@ -84,6 +86,7 @@ export default function OykButton({
       }
       type={type}
       form={form}
+      aria-label={ariaLabel}
       disabled={disabled}
       onClick={handleClick}
     >

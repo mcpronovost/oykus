@@ -157,6 +157,8 @@ Public user profiles are available at `/{lang}/u/{slug}` and show the member’s
 
 Users and spaces get unique slugs from their names by default, with suffixes such as `my-name-1` and `my-name-2` when needed. Renaming a user or space also updates its automatic slug. Account settings allow members to edit their profile slug when `isSlugAuto` is disabled for their account. The slug migration backfills existing users and spaces. Existing UUID-based profile links continue to work. The authenticated space API uses space UUIDs.
 
+In **Settings → Members**, owners can change the roles of existing members, remove them, and add users by profile slug. Managers can assign and edit the Editor, Collaborator and Guest roles. Inviting by slug adds the user to the space immediately with the selected role. Ownership stays with the space owner.
+
 ## Docs
 
 Product decisions and feature notes live in [`.docs/`](./.docs/):

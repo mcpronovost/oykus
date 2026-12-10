@@ -3,12 +3,15 @@ import { parseLimit } from "../../shared/pagination.js";
 import { decodeWebpBase64 } from "../../shared/uploads.js";
 import { listSpaceLogs } from "./spaces.activity.js";
 import {
+  addSpaceMemberInput,
   createSpaceInput,
   parseSpaceId,
   setSpaceActiveInput,
   updateSpaceCoverInput,
   updateSpaceInput,
+  updateSpaceMemberInput,
 } from "./spaces.inputs.js";
+import * as spaceMembers from "./spaces.members.js";
 import * as spacesServices from "./spaces.services.js";
 
 function parseBody(schema, body) {
@@ -89,4 +92,32 @@ export async function logs(req, res) {
   const limit = parseLimit(req.query.limit, 10);
   const data = await listSpaceLogs(spaceId, req.userId, limit);
   res.json({ data });
+}
+
+export async function listMembers(req, res) {
+  const spaceId = parseSpaceId(req.params.id);
+  const data = await spaceMembers.listSpaceMembers(req.userId, spaceId);
+  res.json({ data });
+}
+
+export async function addMember(req, res) {
+  const spaceId = parseSpaceId(req.params.id);
+  const input = parseBody(addSpaceMemberInput, req.body ?? {});
+  await spaceMembers.addSpaceMember(req.userId, spaceId, input);
+  res.status(204).send();
+}
+
+export async function updateMember(req, res) {
+  const spaceId = parseSpaceId(req.params.id);
+  const memberId = parseSpaceId(req.params.memberId, "memberId").toLowerCase();
+  const { role } = parseBody(updateSpaceMemberInput, req.body ?? {});
+  await spaceMembers.updateSpaceMember(req.userId, spaceId, memberId, role);
+  res.status(204).send();
+}
+
+export async function removeMember(req, res) {
+  const spaceId = parseSpaceId(req.params.id);
+  const memberId = parseSpaceId(req.params.memberId, "memberId").toLowerCase();
+  await spaceMembers.removeSpaceMember(req.userId, spaceId, memberId);
+  res.status(204).send();
 }

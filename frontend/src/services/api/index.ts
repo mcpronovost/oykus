@@ -109,6 +109,18 @@ export type TypeSpaceStats = {
   }>;
 };
 
+export type TypeAssignableSpaceRole = "MANAGER" | "EDITOR" | "COLLABORATOR" | "GUEST";
+
+export type TypeSpaceMember = Pick<TypeUserProfile, "id" | "name" | "slug" | "avatar"> & {
+  role: "OWNER" | TypeAssignableSpaceRole;
+};
+
+type TypeSpaceMembers = {
+  members: TypeSpaceMember[];
+  isOwner: boolean;
+  assignableRoles: TypeAssignableSpaceRole[];
+};
+
 export type TypeSpaceLog = {
   id: string;
   action: string;
@@ -309,6 +321,28 @@ async function listSpaceLogs(spaceId: string, signal: AbortSignal): Promise<Type
   return request<TypeSpaceLog[]>(`/api/v1/spaces/${encodeURIComponent(spaceId)}/logs`, { signal });
 }
 
+async function listSpaceMembers(spaceId: string, signal: AbortSignal): Promise<TypeSpaceMembers> {
+  return request<TypeSpaceMembers>(`/api/v1/spaces/${spaceId}/members`, { signal });
+}
+
+async function addSpaceMember(spaceId: string, slug: string, role: TypeAssignableSpaceRole): Promise<void> {
+  return request<void>(`/api/v1/spaces/${spaceId}/members`, {
+    method: "POST",
+    body: JSON.stringify({ slug, role }),
+  });
+}
+
+async function updateSpaceMember(spaceId: string, memberId: string, role: TypeAssignableSpaceRole): Promise<void> {
+  return request<void>(`/api/v1/spaces/${spaceId}/members/${memberId}`, {
+    method: "PATCH",
+    body: JSON.stringify({ role }),
+  });
+}
+
+async function removeSpaceMember(spaceId: string, memberId: string): Promise<void> {
+  return request<void>(`/api/v1/spaces/${spaceId}/members/${memberId}`, { method: "DELETE" });
+}
+
 async function setCurrentSpace(spaceId: string): Promise<TypePublicUser> {
   return request<TypePublicUser>("/api/v1/users/me/current-space", {
     method: "PATCH",
@@ -424,6 +458,7 @@ async function deleteEncyclopediaEntry(entryId: string): Promise<void> {
 
 export { queryKeys } from "./queryKeys";
 export {
+  addSpaceMember,
   createEncyclopediaEntry,
   createNote,
   createSpace,
@@ -443,9 +478,11 @@ export {
   listNoteCategories,
   listNotes,
   listSpaceLogs,
+  listSpaceMembers,
   listSpaces,
   login,
   logout,
+  removeSpaceMember,
   request,
   setCurrentSpace,
   setSpaceActive,
@@ -455,4 +492,5 @@ export {
   deleteAccount,
   updateSpace,
   updateSpaceCover,
+  updateSpaceMember,
 };

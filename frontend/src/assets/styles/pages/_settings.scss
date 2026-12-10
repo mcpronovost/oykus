@@ -85,4 +85,71 @@
       margin: 0;
     }
   }
+
+  &-members {
+    &-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0 0 24px;
+
+      &-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: start;
+        gap: 16px;
+
+        &:not(:last-child) {
+          border-bottom: 1px dashed color-mix(in srgb, var(--oyk-card-divider) 80%, transparent);
+          padding-bottom: 16px;
+        }
+      }
+
+      &-avatar {
+        flex: 0 0 auto;
+      }
+
+      &-info {
+        flex: 1;
+
+        &-name {
+          color: var(--oyk-card-fg);
+          font-size: 1rem;
+          line-height: 1.2;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+          margin: 0 0 2px;
+        }
+
+        &-slug {
+          color: var(--oyk-card-fg-muted);
+          font-size: 0.875rem;
+          line-height: 1.2;
+          letter-spacing: 0.05em;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+      }
+
+      &-role {
+        flex: 0 0 auto;
+      }
+
+      &-actions {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: end;
+        gap: 16px;
+
+        &-field {
+          width: 200px;
+        }
+      }
+    }
+  }
 }

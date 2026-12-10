@@ -15,6 +15,10 @@ $oyk-breakpoints: (
   padding: 0 16px;
   margin: 0 auto;
 
+  &-nop {
+    padding: 0;
+  }
+
   &-row {
     display: grid;
     grid-template-columns: repeat(24, minmax(0, 1fr));

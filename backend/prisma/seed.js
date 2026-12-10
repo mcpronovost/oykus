@@ -8,7 +8,7 @@ const adapter = new PrismaPg({
 
 const prisma = new PrismaClient({ adapter });
 
-const TEST_USER = {
+const TEST_USER1 = {
   username: "mcpronovost",
   email: "mc@oykus.ca",
   password: "testpass",
@@ -17,17 +17,34 @@ const TEST_USER = {
   isSlugAuto: true,
 };
 
-async function seedUsers() {
-  const password = await hashPassword(TEST_USER.password);
-  const data = { ...TEST_USER, password };
+const TEST_USER2 = {
+  username: "chao",
+  email: "chao@oykus.ca",
+  password: "testpass",
+  name: "Cháo Liù",
+  slug: "chaoliu",
+  isSlugAuto: true,
+};
 
-  const user = await prisma.user.upsert({
-    where: { username: TEST_USER.username },
-    update: data,
-    create: data,
+async function seedUsers() {
+  const data1 = { ...TEST_USER1, password: await hashPassword(TEST_USER1.password) };
+  const data2 = { ...TEST_USER2, password: await hashPassword(TEST_USER2.password) };
+
+  const user1 = await prisma.user.upsert({
+    where: { username: TEST_USER1.username },
+    update: data1,
+    create: data1,
   });
 
-  console.log(`Seeded test user: ${user.username} <${user.email}>`);
+  console.log(`Seeded test user #1: ${user1.username} <${user1.email}>`);
+
+  const user2 = await prisma.user.upsert({
+    where: { username: TEST_USER2.username },
+    update: data2,
+    create: data2,
+  });
+
+  console.log(`Seeded test user #2: ${user2.username} <${user2.email}>`);
 }
 
 async function seedEncyclopediaTopics() {
