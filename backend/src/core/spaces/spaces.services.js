@@ -34,11 +34,17 @@ export async function listSpaces(userId) {
         },
       ],
     },
-    select: SPACE_OUTPUT_SELECT,
+    select: {
+      ...SPACE_OUTPUT_SELECT,
+      members: { where: { userId }, select: { role: true } },
+    },
     orderBy: { updatedAt: "desc" },
   });
 
-  return spaces.map(toSpaceOutput);
+  return spaces.map((space) => ({
+    ...toSpaceOutput(space),
+    currentUserRole: space.ownerId === userId ? "OWNER" : space.members[0].role,
+  }));
 }
 
 export async function createSpace(userId, { name, description }) {

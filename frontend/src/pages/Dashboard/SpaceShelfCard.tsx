@@ -1,11 +1,11 @@
 import { IconX } from "@tabler/icons-react";
-import type { TypeSpace } from "@/services/api";
+import type { TypeListedSpace, TypeSpace } from "@/services/api";
 import { oykClass } from "@/utils";
 import { OykButton } from "@/components/ui";
 import ImgPlaceholder1 from "@/assets/img/space-cover-1.webp";
 
 type SpaceShelfCardProps = {
-  space: TypeSpace;
+  space: TypeListedSpace;
   onSelect?: (space: TypeSpace) => void;
   onDelete?: (space: TypeSpace) => void;
 };
@@ -21,7 +21,7 @@ export default function OykSpaceShelfCard({
         className="oyk-page-dashboard-shelf-item-btn"
         onClick={() => onSelect?.(space)}
       >
-        <div className="oyk-page-dashboard-shelf-item-cover">
+        <div className={oykClass("oyk-page-dashboard-shelf-item-cover", space.currentUserRole === "GUEST" && "oyk-role-guest")}>
           <img
             src={space.cover || ImgPlaceholder1}
             alt={space.name}

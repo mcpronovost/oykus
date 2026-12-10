@@ -113,6 +113,8 @@ export type TypeSpaceStats = {
 export type TypeAssignableSpaceRole = "MANAGER" | "EDITOR" | "COLLABORATOR" | "GUEST";
 export type TypeSpaceRole = "OWNER" | TypeAssignableSpaceRole;
 
+export type TypeListedSpace = TypeSpace & { currentUserRole: TypeSpaceRole };
+
 export type TypeSpaceMember = Pick<TypeUserProfile, "id" | "name" | "slug" | "avatar"> & {
   role: TypeSpaceRole;
 };
@@ -262,8 +264,8 @@ async function updateProfileImages(input: TypeProfileImages): Promise<TypePublic
   });
 }
 
-async function listSpaces(): Promise<TypeSpace[]> {
-  return request<TypeSpace[]>("/api/v1/spaces");
+async function listSpaces(): Promise<TypeListedSpace[]> {
+  return request<TypeListedSpace[]>("/api/v1/spaces");
 }
 
 async function createSpace(input: TypeCreateSpaceInput): Promise<TypeSpace> {

@@ -173,6 +173,10 @@
           }
         }
       }
+
+      &.oyk-role-guest {
+        outline-style: dashed;
+      }
     }
 
     &:not(.oyk-disabled):hover,
