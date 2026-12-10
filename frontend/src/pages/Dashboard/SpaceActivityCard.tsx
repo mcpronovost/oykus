@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { oykClass, oykTimeAgo } from "@/utils";
 import { listSpaceLogs, queryKeys } from "@/services/api";
 import { useTranslation } from "@/services/translation";
-import { OykButton, OykCard, OykHeading } from "@/components/ui";
+import { OykHeatmap } from "@/components/common";
+import { OykButton, OykCard, OykDivider, OykHeading } from "@/components/ui";
 
 function getActivityText({ action, details }: TypeSpaceLog, t: TypeTranslateFn) {
   const actionKey = `activity.action.${action}`;
@@ -34,6 +35,8 @@ export default function OykSpaceActivityCard({ spaceId, timezone }: SpaceActivit
     <OykCard>
       <section className="oyk-page-dashboard-activity">
         <OykHeading title={t("activity.recent")} tag="h2" variant="card" />
+        <OykHeatmap data={logs?.map((log) => ({ date: log.createdAt, total: 1 }))} />
+        <OykDivider />
         {logs?.length ? (
           <ul className="oyk-page-dashboard-activity-list">
             {logs.map((log) => (

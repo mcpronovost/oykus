@@ -1,0 +1,11 @@
+.oyk-heatmap {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+
+  &-day {
+    aspect-ratio: 1;
+    border-radius: 3px;
+  }
+}

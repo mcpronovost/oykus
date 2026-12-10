@@ -30,6 +30,7 @@
 @use "./ui/tooltip" as ui-tooltip;
 
 // Common
+@use "./common/heatmap" as common-heatmap;
 @use "./common/kanban" as common-kanban;
 @use "./common/masonry" as common-masonry;
 @use "./common/result" as pages-result;
