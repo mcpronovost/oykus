@@ -1,4 +1,4 @@
-import { useState } from "react";
+// import { useState } from "react";
 import { IconDotsVertical, IconSquareFilled } from "@tabler/icons-react";
 import { OykButton, OykCard, OykChip, OykProgressBar } from "@/components/ui";
 
@@ -45,7 +45,7 @@ const TEST_DATA = [
 ];
 
 const OykKanban = () => {
-  const [statuses, _setStatuses] = useState(TEST_DATA);
+  const statuses = TEST_DATA;
 
   return (
     <div className="oyk-kanban">

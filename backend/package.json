@@ -15,5 +15,8 @@
   },
   "devDependencies": {
     "prisma": "^7"
+  },
+  "overrides": {
+    "effect": "^3.22.1"
   }
 }
