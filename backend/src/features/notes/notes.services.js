@@ -1,5 +1,5 @@
 import { prisma } from "../../shared/db/index.js";
-import { assertSpaceAccess } from "../../core/spaces/spaces.access.js";
+import { assertSpaceAccess, assertSpaceWriteAccess } from "../../core/spaces/spaces.access.js";
 import { withSpaceActivity } from "../../core/spaces/spaces.activity.js";
 import { afterCursor, toPage } from "../../shared/pagination.js";
 import {
@@ -86,6 +86,7 @@ export async function updateNote(userId, noteId, { content, categoryId }) {
   }
 
   if (content === undefined && categoryId === undefined) {
+    await assertSpaceWriteAccess(existing.spaceId, userId);
     return toNoteOutput(existing);
   }
 
@@ -125,7 +126,17 @@ export async function listCategories() {
   return categories.map(toNoteCategoryOutput);
 }
 
-export async function createCategory({ label }) {
+async function assertCategoryWriteAccess(userId) {
+  // Note categories are shared across spaces, including read-only spaces.
+  const guestMembership = await prisma.spaceMember.findFirst({
+    where: { userId, role: "GUEST", space: { ownerId: { not: userId } } },
+    select: { id: true },
+  });
+  if (guestMembership) throw new ForbiddenError("Guests cannot manage shared note categories");
+}
+
+export async function createCategory(userId, { label }) {
+  await assertCategoryWriteAccess(userId);
   try {
     const category = await prisma.noteCategory.create({
       data: { label },
@@ -140,7 +151,8 @@ export async function createCategory({ label }) {
   }
 }
 
-export async function updateCategory(categoryId, { label }) {
+export async function updateCategory(userId, categoryId, { label }) {
+  await assertCategoryWriteAccess(userId);
   const existing = await prisma.noteCategory.findUnique({
     where: { id: categoryId },
     select: { id: true },
@@ -165,7 +177,8 @@ export async function updateCategory(categoryId, { label }) {
   }
 }
 
-export async function deleteCategory(categoryId) {
+export async function deleteCategory(userId, categoryId) {
+  await assertCategoryWriteAccess(userId);
   const existing = await prisma.noteCategory.findUnique({
     where: { id: categoryId },
     select: { id: true },

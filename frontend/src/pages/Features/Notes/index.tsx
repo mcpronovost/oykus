@@ -33,6 +33,7 @@ export default function OykNotes() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const spaceId = user?.currentSpace?.id ?? null;
+  const canWrite = user?.currentSpaceRole != null && user.currentSpaceRole !== "GUEST";
 
   const [formNote, setFormNote] = useState(INITIAL_FORM);
   const [error, setError] = useState<string | null>(null);
@@ -65,6 +66,7 @@ export default function OykNotes() {
   } = useQuery({
     queryKey: queryKeys.notes.categories,
     queryFn: listNoteCategories,
+    enabled: canWrite,
   });
 
   const updateField = <K extends keyof typeof INITIAL_FORM>(
@@ -154,62 +156,66 @@ export default function OykNotes() {
     );
   }
 
-  const isPending = isNotesPending || isCategoriesPending;
-  const isError = (isNotesError && !notesPages) || isCategoriesError;
+  const isPending = isNotesPending || (canWrite && isCategoriesPending);
+  const isError = (isNotesError && !notesPages) || (canWrite && isCategoriesError);
   const sortedCategories = sortCategories(categories, (category) =>
     t(`note.category.${category.label}`),
   );
 
   return (
     <div className="oyk-page-notes">
-      <OykNotesModalsNoteDelete
-        note={noteToDelete}
-        setNote={setNoteToDelete}
-        spaceId={spaceId}
-      />
+      {canWrite && (
+        <OykNotesModalsNoteDelete
+          note={noteToDelete}
+          setNote={setNoteToDelete}
+          spaceId={spaceId}
+        />
+      )}
       <OykGrid>
         <OykHeading title={t("Notes")} />
-        <OykForm loading={isSubmitting} onSubmit={handleSubmit}>
-          <OykForm.Alert
-            error={error ?? undefined}
-            errorTitle={t("Could not create note")}
-          />
-          <OykGrid.Row nop>
-            <OykGrid.Col size={{ xs: 24, sm: 6, md: 4 }}>
-              <OykForm.Field
-                name="category"
-                placeholder={t("Select category")}
-                type="select"
-                value={formNote.categoryId}
-                onChange={(value) => updateField("categoryId", value as string)}
-                options={sortedCategories.map((category) => ({
-                  label: t(`note.category.${category.label}`),
-                  value: String(category.id),
-                }))}
-              />
-            </OykGrid.Col>
-            <OykGrid.Col size={{ xs: 24, sm: 12, md: 16 }}>
-              <OykForm.Field
-                name="content"
-                placeholder={t(
-                  "Capture an idea, a quote, a question, or a thought...",
-                )}
-                value={formNote.content}
-                onChange={(value) => updateField("content", value as string)}
-                required
-              />
-            </OykGrid.Col>
-            <OykGrid.Col size={{ xs: 24, sm: 6, md: 4 }}>
-              <OykButton
-                type="submit"
-                label={t("Add Note")}
-                color="accent"
-                grow
-                disabled={isSubmitting}
-              />
-            </OykGrid.Col>
-          </OykGrid.Row>
-        </OykForm>
+        {canWrite && (
+          <OykForm loading={isSubmitting} onSubmit={handleSubmit}>
+            <OykForm.Alert
+              error={error ?? undefined}
+              errorTitle={t("Could not create note")}
+            />
+            <OykGrid.Row nop>
+              <OykGrid.Col size={{ xs: 24, sm: 6, md: 4 }}>
+                <OykForm.Field
+                  name="category"
+                  placeholder={t("Select category")}
+                  type="select"
+                  value={formNote.categoryId}
+                  onChange={(value) => updateField("categoryId", value as string)}
+                  options={sortedCategories.map((category) => ({
+                    label: t(`note.category.${category.label}`),
+                    value: String(category.id),
+                  }))}
+                />
+              </OykGrid.Col>
+              <OykGrid.Col size={{ xs: 24, sm: 12, md: 16 }}>
+                <OykForm.Field
+                  name="content"
+                  placeholder={t(
+                    "Capture an idea, a quote, a question, or a thought...",
+                  )}
+                  value={formNote.content}
+                  onChange={(value) => updateField("content", value as string)}
+                  required
+                />
+              </OykGrid.Col>
+              <OykGrid.Col size={{ xs: 24, sm: 6, md: 4 }}>
+                <OykButton
+                  type="submit"
+                  label={t("Add Note")}
+                  color="accent"
+                  grow
+                  disabled={isSubmitting}
+                />
+              </OykGrid.Col>
+            </OykGrid.Row>
+          </OykForm>
+        )}
 
         {isPending && !isError ? (
           <OykGrid.Row>
@@ -235,7 +241,7 @@ export default function OykNotes() {
                   color="accent"
                   onClick={() => {
                     void refetchNotes();
-                    void refetchCategories();
+                    if (canWrite) void refetchCategories();
                   }}
                 />
               </OykResult>
@@ -246,7 +252,7 @@ export default function OykNotes() {
             <OykGrid.Col>
               <OykResult
                 title={t("No notes yet")}
-                message={t("Capture your first idea above.")}
+                message={canWrite ? t("Capture your first idea above.") : undefined}
                 variant="ghost"
                 icon={IconNoteOff}
               />
@@ -254,7 +260,7 @@ export default function OykNotes() {
           </OykGrid.Row>
         ) : (
           <>
-            <OykMasonry notes={notes} onDeleteNote={setNoteToDelete} />
+            <OykMasonry notes={notes} onDeleteNote={canWrite ? setNoteToDelete : undefined} />
             {hasNextPage && (
               <OykGrid.Row>
                 <OykGrid.Col justify="center" flex="horizontal">

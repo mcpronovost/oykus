@@ -41,17 +41,13 @@ export default function OykEncyclopediaDrawerEntry({
           onClick={() => setDrawerOpen(false)}
         />
       }
-      actions={
+      actions={entry && onOpenEdit ? (
         <OykButton
           label={t("Edit Entry")}
           color="accent"
-          onClick={() => {
-            if (entry && onOpenEdit) {
-              onOpenEdit(entry);
-            }
-          }}
+          onClick={() => onOpenEdit(entry)}
         />
-      }
+      ) : undefined}
     />
   );
 }

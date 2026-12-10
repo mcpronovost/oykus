@@ -76,19 +76,19 @@ export async function listCategories(_req, res) {
 
 export async function createCategory(req, res) {
   const input = parseBody(createNoteCategoryInput, req.body ?? {});
-  const category = await notesServices.createCategory(input);
+  const category = await notesServices.createCategory(req.userId, input);
   res.status(201).json({ data: category });
 }
 
 export async function updateCategory(req, res) {
   const categoryId = parseCategoryIdParam(req.params.id);
   const input = parseBody(updateNoteCategoryInput, req.body ?? {});
-  const category = await notesServices.updateCategory(categoryId, input);
+  const category = await notesServices.updateCategory(req.userId, categoryId, input);
   res.json({ data: category });
 }
 
 export async function removeCategory(req, res) {
   const categoryId = parseCategoryIdParam(req.params.id);
-  await notesServices.deleteCategory(categoryId);
+  await notesServices.deleteCategory(req.userId, categoryId);
   res.status(204).send();
 }

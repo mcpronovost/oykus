@@ -1,5 +1,5 @@
 import { prisma } from "../../shared/db/index.js";
-import { assertSpaceAccess } from "../../core/spaces/spaces.access.js";
+import { assertSpaceAccess, assertSpaceWriteAccess } from "../../core/spaces/spaces.access.js";
 import { withSpaceActivity } from "../../core/spaces/spaces.activity.js";
 import { afterCursor, toPage } from "../../shared/pagination.js";
 import { slugify } from "../../shared/slugs.js";
@@ -265,6 +265,7 @@ export async function updateEntry(
     summary === undefined &&
     slug === undefined
   ) {
+    await assertSpaceWriteAccess(existing.spaceId, userId);
     return toEncyclopediaEntryOutput(existing);
   }
 

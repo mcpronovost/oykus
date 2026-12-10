@@ -2,6 +2,7 @@ import { clearSessionCookie } from "../../shared/auth/cookies.js";
 import { BadRequestError } from "../../shared/errors/index.js";
 import { decodeWebpBase64 } from "../../shared/uploads.js";
 import { deleteAccountInput, setCurrentSpaceInput, updateProfileImagesInput, updateProfileInput } from "./users.inputs.js";
+import { toUserOutput } from "./users.outputs.js";
 import * as usersServices from "./users.services.js";
 
 function parseBody(schema, body) {
@@ -14,7 +15,7 @@ function parseBody(schema, body) {
 
 export async function me(req, res) {
   const user = await usersServices.getMe(req.userId);
-  res.json({ data: user });
+  res.json({ data: toUserOutput(user) });
 }
 
 export async function getProfile(req, res) {
@@ -64,7 +65,7 @@ export async function updateProfileImages(req, res) {
   }
 
   const user = await usersServices.updateProfile(req.userId, {}, images);
-  res.json({ data: user });
+  res.json({ data: toUserOutput(user) });
 }
 
 export async function updateProfile(req, res) {
@@ -78,11 +79,11 @@ export async function updateProfile(req, res) {
   }
 
   const user = await usersServices.updateProfile(req.userId, details, images);
-  res.json({ data: user });
+  res.json({ data: toUserOutput(user) });
 }
 
 export async function setCurrentSpace(req, res) {
   const input = parseBody(setCurrentSpaceInput, req.body ?? {});
   const user = await usersServices.setCurrentSpace(req.userId, input);
-  res.json({ data: user });
+  res.json({ data: toUserOutput(user) });
 }

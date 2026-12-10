@@ -1,5 +1,5 @@
 import { prisma } from "../../shared/db/index.js";
-import { assertSpaceAccess } from "./spaces.access.js";
+import { assertSpaceAccess, assertSpaceWriteAccess } from "./spaces.access.js";
 
 const newestFirst = [{ createdAt: "desc" }, { id: "desc" }];
 
@@ -58,7 +58,7 @@ export async function withSpaceActivity(spaceId, userId, action, mutate, getDeta
   return prisma.$transaction(async (tx) => {
     // Serialize writes to each space so concurrent requests share one retention limit.
     await tx.$queryRaw`SELECT "id" FROM "core_spaces" WHERE "id" = ${spaceId}::uuid FOR NO KEY UPDATE`;
-    const { limitLogs } = await assertSpaceAccess(spaceId, userId, tx);
+    const { limitLogs } = await assertSpaceWriteAccess(spaceId, userId, tx);
     const result = await mutate(tx);
     await recordSpaceActivity(tx, {
       spaceId,

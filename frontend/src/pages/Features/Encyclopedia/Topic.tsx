@@ -31,6 +31,7 @@ export default function OykEncyclopediaTopic() {
   const { params } = useRouter();
   const { t } = useTranslation();
   const spaceId = user?.currentSpace?.id ?? null;
+  const canWrite = user?.currentSpaceRole != null && user.currentSpaceRole !== "GUEST";
   const topicSlug = params?.topic ?? null;
 
   if (!spaceId || !topicSlug) {
@@ -51,10 +52,10 @@ export default function OykEncyclopediaTopic() {
     );
   }
 
-  return <OykEncyclopediaTopicContent key={`${spaceId}/${topicSlug}`} spaceId={spaceId} topicSlug={topicSlug} />;
+  return <OykEncyclopediaTopicContent key={`${spaceId}/${topicSlug}`} spaceId={spaceId} topicSlug={topicSlug} canWrite={canWrite} />;
 }
 
-function OykEncyclopediaTopicContent({ spaceId, topicSlug }: { spaceId: string; topicSlug: string }) {
+function OykEncyclopediaTopicContent({ spaceId, topicSlug, canWrite }: { spaceId: string; topicSlug: string; canWrite: boolean }) {
   const { t } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("all");
   const [modalCreateEntryOpen, setModalCreateEntryOpen] = useState(false);
@@ -133,40 +134,44 @@ function OykEncyclopediaTopicContent({ spaceId, topicSlug }: { spaceId: string; 
 
   return (
     <div className="oyk-page-encyclopedia">
-      <OykEncyclopediaModalsCreateEntry
-        modalOpen={modalCreateEntryOpen}
-        setModalOpen={setModalCreateEntryOpen}
-        topicSlug={topicSlug}
-        categories={categories}
-      />
-      <OykEncyclopediaModalsEditEntry
-        modalOpen={modalEditEntryOpen}
-        setModalOpen={setModalEditEntryOpen}
-        entry={drawerEntry}
-        onUpdated={setDrawerEntry}
-        onDeleted={() => {
-          setDrawerEntryOpen(false);
-          setDrawerEntry(null);
-        }}
-      />
+      {canWrite && (
+        <OykEncyclopediaModalsCreateEntry
+          modalOpen={modalCreateEntryOpen}
+          setModalOpen={setModalCreateEntryOpen}
+          topicSlug={topicSlug}
+          categories={categories}
+        />
+      )}
+      {canWrite && (
+        <OykEncyclopediaModalsEditEntry
+          modalOpen={modalEditEntryOpen}
+          setModalOpen={setModalEditEntryOpen}
+          entry={drawerEntry}
+          onUpdated={setDrawerEntry}
+          onDeleted={() => {
+            setDrawerEntryOpen(false);
+            setDrawerEntry(null);
+          }}
+        />
+      )}
       <OykEncyclopediaDrawerEntry
         drawerOpen={drawerEntryOpen}
         setDrawerOpen={setDrawerEntryOpen}
         entry={drawerEntry}
-        onOpenEdit={handleOpenEdit}
+        onOpenEdit={canWrite ? handleOpenEdit : undefined}
       />
       <OykGrid>
         <OykHeading
           title={t(`encyclopedia.topic.${topicSlug}`)}
           suptitle={t("Encyclopedia")}
-          actions={
+          actions={canWrite ? (
             <OykButton
               label={t("encyclopedia.newEntry")}
               color="accent"
               start={IconPlus}
               onClick={() => setModalCreateEntryOpen(true)}
             />
-          }
+          ) : undefined}
         />
         {!isCategoriesPending && !isCountsPending && !isCategoriesError && !isCountsError && hasCategorizedEntries ? (
           <OykGrid.Row>
@@ -222,11 +227,11 @@ function OykEncyclopediaTopicContent({ spaceId, topicSlug }: { spaceId: string; 
             <OykGrid.Col>
               <OykResult
                 title={t("No entries yet")}
-                message={t(
+                message={canWrite ? t(
                   "Create your first {topic} entry to get started",
                   undefined,
                   { topic: t(`encyclopedia.topic.${topicSlug}`) },
-                )}
+                ) : undefined}
                 variant="ghost"
                 icon={IconBooksOff}
               />

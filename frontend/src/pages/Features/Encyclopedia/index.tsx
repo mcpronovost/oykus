@@ -21,6 +21,7 @@ export default function OykEncyclopedia() {
   const { user } = useAuth();
   const { t } = useTranslation();
   const spaceId = user?.currentSpace?.id ?? null;
+  const canWrite = user?.currentSpaceRole != null && user.currentSpaceRole !== "GUEST";
 
   const [drawerEntryOpen, setDrawerEntryOpen] = useState(false);
   const [drawerEntry, setDrawerEntry] = useState<TypeEncyclopediaEntry | null>(null);
@@ -55,21 +56,23 @@ export default function OykEncyclopedia() {
 
   return (
     <div className="oyk-page-encyclopedia">
-      <OykEncyclopediaModalsEditEntry
-        modalOpen={modalEditEntryOpen}
-        setModalOpen={setModalEditEntryOpen}
-        entry={drawerEntry}
-        onUpdated={setDrawerEntry}
-        onDeleted={() => {
-          setDrawerEntryOpen(false);
-          setDrawerEntry(null);
-        }}
-      />
+      {canWrite && (
+        <OykEncyclopediaModalsEditEntry
+          modalOpen={modalEditEntryOpen}
+          setModalOpen={setModalEditEntryOpen}
+          entry={drawerEntry}
+          onUpdated={setDrawerEntry}
+          onDeleted={() => {
+            setDrawerEntryOpen(false);
+            setDrawerEntry(null);
+          }}
+        />
+      )}
       <OykEncyclopediaDrawerEntry
         drawerOpen={drawerEntryOpen}
         setDrawerOpen={setDrawerEntryOpen}
         entry={drawerEntry}
-        onOpenEdit={handleOpenEdit}
+        onOpenEdit={canWrite ? handleOpenEdit : undefined}
       />
       <OykGrid>
         <OykHeading suptitle={user.currentSpace.name} title={t("encyclopedia.title")} subtitle={t("encyclopedia.description")} />

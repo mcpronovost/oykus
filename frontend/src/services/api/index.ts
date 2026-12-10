@@ -71,6 +71,7 @@ export type TypePublicUser = TypeUserProfile & {
   language: string;
   timezone: string;
   currentSpace: TypeSpace | null;
+  currentSpaceRole: TypeSpaceRole | null;
   updatedAt: string;
 };
 
@@ -110,9 +111,10 @@ export type TypeSpaceStats = {
 };
 
 export type TypeAssignableSpaceRole = "MANAGER" | "EDITOR" | "COLLABORATOR" | "GUEST";
+export type TypeSpaceRole = "OWNER" | TypeAssignableSpaceRole;
 
 export type TypeSpaceMember = Pick<TypeUserProfile, "id" | "name" | "slug" | "avatar"> & {
-  role: "OWNER" | TypeAssignableSpaceRole;
+  role: TypeSpaceRole;
 };
 
 type TypeSpaceMembers = {
