@@ -46,7 +46,7 @@ export default function OykHeatmap({ start, end, variant = "month", color = "acc
             className="oyk-heatmap-day"
             title={`${total} actions on ${key}`}
             style={{
-              backgroundColor: `color-mix(in srgb, ${level === 0 ? "var(--oyk-card-fg-muted) 10%" : `var(--oyk-c-${color}) ${level * 25}%`}, transparent)`,
+              backgroundColor: `color-mix(in srgb, ${level === 0 ? "var(--oyk-card-fg-muted) 10%" : `var(--oyk-c-${color}) ${level * 20}%`}, transparent)`,
               ...(index === 0 ? { gridColumnStart: firstDay.getDay() + 1 } : {}),
             }}
           />
