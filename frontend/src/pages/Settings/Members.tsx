@@ -1,14 +1,20 @@
 import "@/assets/styles/pages/_settings.scss";
+import type { TypeSpaceMember, TypeAssignableSpaceRole } from "@/services/api";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { IconAt, IconTrash, IconCheck, IconMinus } from "@tabler/icons-react";
 import {
-  addSpaceMember, ApiError, listSpaceMembers, queryKeys, removeSpaceMember, updateSpaceMember,
-  type TypeAssignableSpaceRole, type TypeSpaceMember,
+  addSpaceMember,
+  ApiError,
+  listSpaceMembers,
+  queryKeys,
+  removeSpaceMember,
+  updateSpaceMember,
 } from "@/services/api";
 import { useAuth } from "@/services/auth";
+import { useRouter } from "@/services/router";
 import { useTranslation } from "@/services/translation";
-import { OykAlert, OykAvatar, OykButton, OykCard, OykForm, OykGrid, OykHeading, OykTable } from "@/components/ui";
+import { OykAlert, OykAvatar, OykButton, OykCard, OykForm, OykGrid, OykHeading, OykLink, OykTable } from "@/components/ui";
 
 const ROLE_LABELS: Record<TypeSpaceMember["role"], string> = {
   OWNER: "Owner",
@@ -19,6 +25,7 @@ const ROLE_LABELS: Record<TypeSpaceMember["role"], string> = {
 };
 
 function MembersCard({ spaceId, ownerId }: { spaceId: string; ownerId: string }) {
+  const { n } = useRouter();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const queryKey = queryKeys.spaces.members(spaceId);
@@ -87,10 +94,13 @@ function MembersCard({ spaceId, ownerId }: { spaceId: string; ownerId: string })
                     src={member.avatar}
                     alt={member.name}
                     size={32}
+                    shape="square"
                     className="oyk-page-settings-members-list-avatar"
+                    clickable
+                    onClick={() => n("users-profile", { slug: member.slug })}
                   />
                   <div className="oyk-page-settings-members-list-info">
-                    <div className="oyk-page-settings-members-list-info-name">{member.name}</div>
+                    <OykLink routeName="users-profile" routeParams={{ slug: member.slug }} className="oyk-page-settings-members-list-info-name">{member.name}</OykLink>
                     <div className="oyk-page-settings-members-list-info-slug">@{member.slug}</div>
                   </div>
                   {canEdit ? (
@@ -124,10 +134,9 @@ function MembersCard({ spaceId, ownerId }: { spaceId: string; ownerId: string })
                           color="danger"
                           shrink
                           disabled={isSaving}
-                          onClick={() => void saveMember(
-                            () => removeSpaceMember(spaceId, member.id),
-                            "settings.members.removeError",
-                          )}
+                          onClick={() =>
+                            void saveMember(() => removeSpaceMember(spaceId, member.id), "settings.members.removeError")
+                          }
                         />
                       )}
                     </div>

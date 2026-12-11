@@ -71,10 +71,10 @@
     &:hover,
     &:focus-visible {
       cursor: pointer;
-      opacity: 0.8;
+      opacity: 0.6;
 
       &:active {
-        opacity: 0.9;
+        opacity: 0.8;
       }
     }
   }

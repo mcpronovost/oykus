@@ -7,16 +7,17 @@ interface OykLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   children: React.ReactNode;
   href?: string;
   routeName?: string;
+  routeParams?: Record<string, string>;
   disabled?: boolean;
   className?: string;
 }
 
-export default function OykLink({ children, href, routeName, disabled, className, onClick, ...props }: OykLinkProps) {
+export default function OykLink({ children, href, routeName, routeParams, disabled, className, onClick, ...props }: OykLinkProps) {
   const { lang, n } = useRouter();
 
   const resolvedHref = (() => {
     if (routeName) {
-      const routePath = buildRoutePath(routeName, {}, lang);
+      const routePath = buildRoutePath(routeName, routeParams, lang);
       return routePath !== null ? buildLocalizedPath(routePath, lang) : undefined;
     }
     return href;
@@ -32,7 +33,7 @@ export default function OykLink({ children, href, routeName, disabled, className
     onClick?.(event);
     if (event.defaultPrevented || !routeName) return;
     event.preventDefault();
-    n(routeName);
+    n(routeName, routeParams);
   };
 
   return (
